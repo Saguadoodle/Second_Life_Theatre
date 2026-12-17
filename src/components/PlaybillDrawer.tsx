@@ -3,7 +3,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Languages,
-  Sparkles,
   Ticket,
   X,
 } from 'lucide-react';
@@ -202,26 +201,6 @@ export function PlaybillDrawer({
               <span className="track-heading-bar__zh">{activeTrack.subtitleZh}</span>
             )}
           </div>
-
-          {activeTrack.isCuratedExcerpt && activeTrack.sceneGuide && (
-            <div className="scene-guide-box">
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  fontWeight: 700,
-                  color: 'var(--text-accent)',
-                  marginBottom: 4,
-                  fontSize: 12,
-                }}
-              >
-                <Sparkles size={13} />
-                <span>舞台版版权提示 · 剧情导赏与核心唱词摘录</span>
-              </div>
-              {activeTrack.sceneGuide}
-            </div>
-          )}
 
           <div className="lyrics-body" data-size={fontSize}>
             {activeTrack.stanzas.map((stanza, sIdx) => (
