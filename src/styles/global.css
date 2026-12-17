@@ -19,16 +19,16 @@ html[data-theme='parchment'] body {
   background-color: #f2e8d8;
   background-image:
     radial-gradient(88% 48% at 18% 10%, rgba(255, 250, 240, 0.7), transparent 62%),
-    radial-gradient(80% 45% at 86% 62%, rgba(126, 28, 49, 0.055), transparent 66%),
+    radial-gradient(80% 45% at 86% 62%, rgba(130, 27, 37, 0.055), transparent 66%),
     linear-gradient(180deg, #f5ede0 0%, #eadcc6 100%);
-  color: #2a0e1a;
+  color: #270c10;
 }
 
 html[data-theme='parchment'] .app-shell {
   background-color: #f2e8d8;
   background-image:
     radial-gradient(88% 48% at 18% 10%, rgba(255, 250, 240, 0.7), transparent 62%),
-    radial-gradient(80% 45% at 86% 62%, rgba(126, 28, 49, 0.055), transparent 66%),
+    radial-gradient(80% 45% at 86% 62%, rgba(130, 27, 37, 0.055), transparent 66%),
     linear-gradient(180deg, #f5ede0 0%, #eadcc6 100%);
 }
 
@@ -50,7 +50,7 @@ html[data-theme='parchment'] .drawer-footer,
 html[data-theme='parchment'] .quick-index-popover {
   background-color: #fbf5eb;
   background-image: linear-gradient(180deg, #fdf8f0 0%, #f4ead9 100%);
-  color: #2a0e1a;
+  color: #270c10;
 }
 
 html[data-theme='parchment'] .floating-nav {
@@ -72,39 +72,39 @@ html[data-theme='parchment'] .drawer-close,
 html[data-theme='parchment'] .drawer-nav-btn {
   background-color: #f1e5d3;
   background-image: linear-gradient(180deg, #f5ecdc 0%, #ebdcca 100%);
-  color: #2a0e1a;
+  color: #270c10;
 }
 
 html[data-theme='parchment'] .synopsis-card,
 html[data-theme='parchment'] .status-badge {
-  background-image: linear-gradient(180deg, rgba(126, 28, 49, 0.09), rgba(75, 16, 36, 0.055));
+  background-image: linear-gradient(180deg, rgba(130, 27, 37, 0.09), rgba(78, 15, 22, 0.055));
 }
 
 html[data-theme='parchment'] .segmented-btn--active,
 html[data-theme='parchment'] .vote-btn--voted {
-  background-image: linear-gradient(135deg, #861e34, #551124);
+  background-image: linear-gradient(135deg, #8b1e28, #581119);
   color: #f4ebdd;
 }
 
 html[data-theme='theater'],
 html[data-theme='theater'] body {
   color-scheme: only light;
-  background-color: #1a0811;
+  background-color: #180709;
   background-image:
-    radial-gradient(92% 52% at 16% 12%, rgba(126, 28, 49, 0.34), transparent 64%),
-    radial-gradient(84% 48% at 86% 36%, rgba(91, 18, 37, 0.32), transparent 62%),
-    radial-gradient(90% 56% at 50% 88%, rgba(64, 19, 42, 0.38), transparent 68%),
-    linear-gradient(180deg, #1a0811 0%, #270d1a 44%, #1e0a15 74%, #15070e 100%);
+    radial-gradient(92% 52% at 16% 12%, rgba(134, 28, 36, 0.34), transparent 64%),
+    radial-gradient(84% 48% at 86% 36%, rgba(98, 19, 26, 0.32), transparent 62%),
+    radial-gradient(90% 56% at 50% 88%, rgba(72, 16, 24, 0.34), transparent 68%),
+    linear-gradient(180deg, #180709 0%, #260b10 44%, #1d090d 74%, #140608 100%);
   color: #f4ebdd;
 }
 
 html[data-theme='theater'] .app-shell {
-  background-color: #1a0811;
+  background-color: #180709;
   background-image:
-    radial-gradient(92% 52% at 16% 12%, rgba(126, 28, 49, 0.34), transparent 64%),
-    radial-gradient(84% 48% at 86% 36%, rgba(91, 18, 37, 0.32), transparent 62%),
-    radial-gradient(90% 56% at 50% 88%, rgba(64, 19, 42, 0.38), transparent 68%),
-    linear-gradient(180deg, #1a0811 0%, #270d1a 44%, #1e0a15 74%, #15070e 100%);
+    radial-gradient(92% 52% at 16% 12%, rgba(134, 28, 36, 0.34), transparent 64%),
+    radial-gradient(84% 48% at 86% 36%, rgba(98, 19, 26, 0.32), transparent 62%),
+    radial-gradient(90% 56% at 50% 88%, rgba(72, 16, 24, 0.34), transparent 68%),
+    linear-gradient(180deg, #180709 0%, #260b10 44%, #1d090d 74%, #140608 100%);
 }
 
 body {
@@ -282,13 +282,13 @@ button {
 }
 
 .top-pill--accent {
-  background: linear-gradient(135deg, #861e34, #561124);
+  background: linear-gradient(135deg, #8b1e28, #581119);
   border-color: rgba(232, 215, 188, 0.48);
   color: #f4ebdd;
 }
 
 .top-pill--accent:hover {
-  background: linear-gradient(135deg, #9a243d, #67152b);
+  background: linear-gradient(135deg, #9f2430, #6a151f);
 }
 
 .top-progress {
@@ -303,7 +303,7 @@ button {
 .top-progress__fill {
   height: 100%;
   width: 100%;
-  background: linear-gradient(90deg, #861e34, #e8d7bc);
+  background: linear-gradient(90deg, #8b1e28, #e8d7bc);
   transform-origin: left center;
   transform: scaleX(var(--scroll-progress));
   will-change: transform;
@@ -336,7 +336,7 @@ button {
   height: min(70vw, 660px);
   top: -12vh;
   left: -10vw;
-  background: radial-gradient(circle, rgba(146, 34, 58, 0.46), rgba(86, 18, 38, 0.3) 54%, transparent 74%);
+  background: radial-gradient(circle, rgba(148, 34, 42, 0.46), rgba(92, 18, 25, 0.3) 54%, transparent 74%);
   transform: translate3d(
     calc(var(--scroll-progress) * 90px),
     calc(var(--scroll-y) * -0.11),
@@ -349,7 +349,7 @@ button {
   height: min(66vw, 620px);
   bottom: -18vh;
   right: -12vw;
-  background: radial-gradient(circle, rgba(108, 22, 46, 0.48), rgba(74, 24, 50, 0.24) 52%, transparent 72%);
+  background: radial-gradient(circle, rgba(114, 22, 31, 0.48), rgba(78, 20, 28, 0.24) 52%, transparent 72%);
   transform: translate3d(
     calc(var(--scroll-progress) * -80px),
     calc(var(--scroll-y) * -0.08),
@@ -358,11 +358,11 @@ button {
 }
 
 .stage-bg[data-mood='intermission'] .stage-bg__dusk--primary {
-  background: radial-gradient(circle, rgba(212, 190, 155, 0.28), rgba(92, 22, 44, 0.3) 54%, transparent 74%);
+  background: radial-gradient(circle, rgba(212, 190, 155, 0.28), rgba(96, 22, 30, 0.3) 54%, transparent 74%);
 }
 
 .stage-bg[data-mood='finale'] .stage-bg__dusk--primary {
-  background: radial-gradient(circle, rgba(154, 32, 58, 0.52), rgba(76, 16, 38, 0.32) 55%, transparent 74%);
+  background: radial-gradient(circle, rgba(158, 32, 42, 0.52), rgba(82, 16, 24, 0.32) 55%, transparent 74%);
 }
 
 :root[data-theme='parchment'] .stage-bg__dusk {
@@ -738,7 +738,7 @@ button {
 }
 
 .btn--primary {
-  background: linear-gradient(135deg, #861e34, #551124);
+  background: linear-gradient(135deg, #8b1e28, #581119);
   border-color: rgba(230, 197, 144, 0.35);
   color: #f4ebdd;
 }
@@ -1338,7 +1338,7 @@ button {
 }
 
 .track-tab--active {
-  background: linear-gradient(135deg, #861e34, #551124);
+  background: linear-gradient(135deg, #8b1e28, #581119);
   border-color: rgba(230, 197, 144, 0.5);
   color: #f4ebdd;
 }
@@ -1674,7 +1674,7 @@ button {
 
 .style-pill--active {
   border-color: rgba(230, 197, 144, 0.6);
-  background: linear-gradient(135deg, #861e34, #551124);
+  background: linear-gradient(135deg, #8b1e28, #581119);
   color: #f4ebdd;
 }
 
@@ -1716,7 +1716,7 @@ button {
 
 .layout-card-btn--active {
   border-color: rgba(230, 197, 144, 0.68);
-  background: linear-gradient(135deg, #861e34, #521124);
+  background: linear-gradient(135deg, #8b1e28, #521018);
   color: #f4ebdd;
 }
 
@@ -1745,7 +1745,7 @@ button {
 
 .palette-swatch-btn--active {
   border-color: rgba(230, 197, 144, 0.75);
-  background: linear-gradient(135deg, #861e34, #521124);
+  background: linear-gradient(135deg, #8b1e28, #521018);
   color: #f4ebdd;
 }
 
@@ -2081,7 +2081,7 @@ button {
 }
 
 .floating-nav__btn--active {
-  background: linear-gradient(135deg, #861e34, #551124);
+  background: linear-gradient(135deg, #8b1e28, #581119);
   color: #f4ebdd;
 }
 
