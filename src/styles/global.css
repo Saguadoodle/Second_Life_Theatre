@@ -56,6 +56,8 @@ html[data-theme='parchment'] .field__input,
 html[data-theme='parchment'] .field__select,
 html[data-theme='parchment'] .field__textarea,
 html[data-theme='parchment'] .style-pill:not(.style-pill--active),
+html[data-theme='parchment'] .layout-card-btn:not(.layout-card-btn--active),
+html[data-theme='parchment'] .palette-swatch-btn:not(.palette-swatch-btn--active),
 html[data-theme='parchment'] .segmented-group,
 html[data-theme='parchment'] .vote-btn:not(.vote-btn--voted),
 html[data-theme='parchment'] .top-pill:not(.top-pill--accent),
@@ -1597,6 +1599,85 @@ button {
   color: #faf3ea;
 }
 
+.layout-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.layout-card-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 10px 11px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  border-radius: var(--radius-xs);
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.layout-card-btn:hover {
+  border-color: var(--border-crimson);
+}
+
+.layout-card-btn__name {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: inherit;
+}
+
+.layout-card-btn__sub {
+  font-size: 10.5px;
+  line-height: 1.4;
+  opacity: 0.72;
+}
+
+.layout-card-btn--active {
+  border-color: rgba(230, 197, 144, 0.68);
+  background: linear-gradient(135deg, #8e1720, #5e0f16);
+  color: #faf3ea;
+}
+
+.palette-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.palette-swatch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.palette-swatch-btn:hover {
+  border-color: var(--border-crimson);
+}
+
+.palette-swatch-btn--active {
+  border-color: rgba(230, 197, 144, 0.75);
+  background: linear-gradient(135deg, #8e1720, #5e0f16);
+  color: #faf3ea;
+}
+
+.palette-swatch-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  flex-shrink: 0;
+}
+
 .ticket-preview-col {
   display: flex;
   flex-direction: column;
@@ -2037,7 +2118,8 @@ button {
     display: none;
   }
 
-  .field-row-2 {
+  .field-row-2,
+  .layout-cards {
     grid-template-columns: 1fr;
   }
 

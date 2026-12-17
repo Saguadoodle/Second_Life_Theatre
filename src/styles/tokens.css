@@ -1,3 +1,28 @@
+/* Self-hosted OFL Broadway editorial serif fonts (0 external CDN requests) */
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/cinzel-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/cormorant-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/cormorant-500-italic.woff2') format('woff2');
+}
+
 :root {
   --crimson: #7a141b;
   --crimson-deep: #43090d;
@@ -7,10 +32,10 @@
   --crimson-glow: rgba(196, 46, 36, 0.42);
   --crimson-tint: rgba(196, 54, 44, 0.14);
 
-  /* 100% zero-network native editorial & calligraphy font stacks (instant load in China without VPN) */
+  /* Self-hosted Broadway serif + native literary CJK stacks (0 external CDN) */
   --font-display: 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', Georgia, serif;
   --font-calligraphy: 'Kaiti SC', 'STKaiti', 'KaiTi', 'BiauKai', 'Songti SC', serif;
-  --font-editorial-serif: 'Baskerville', 'Didot', 'Bodoni 72', 'Songti SC', Georgia, serif;
+  --font-editorial-serif: 'Cormorant Garamond', 'Cinzel', 'Baskerville', 'Songti SC', Georgia, serif;
   --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
