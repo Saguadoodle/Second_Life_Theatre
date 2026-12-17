@@ -1,0 +1,2187 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+/* Explicit light/dark surfaces with linear-gradient anti-WeChat-dark-inversion */
+html[data-theme='parchment'],
+html[data-theme='parchment'] body {
+  color-scheme: only light;
+  background-color: #f5eee4;
+  background-image: linear-gradient(180deg, #f7f1e8 0%, #ede3d5 100%);
+  color: #1f0e10;
+}
+
+html[data-theme='parchment'] .app-shell {
+  background-color: #f5eee4;
+  background-image: linear-gradient(180deg, #f7f1e8 0%, #ede3d5 100%);
+}
+
+html[data-theme='parchment'] .top-bar {
+  background-color: rgba(248, 242, 233, 0.95);
+  background-image: linear-gradient(180deg, rgba(255, 251, 246, 0.96), rgba(245, 238, 228, 0.94));
+}
+
+html[data-theme='parchment'] .hero__marquee,
+html[data-theme='parchment'] .act-step-card,
+html[data-theme='parchment'] .stage-frame__caption,
+html[data-theme='parchment'] .ticket-form-card,
+html[data-theme='parchment'] .wish-card,
+html[data-theme='parchment'] .wishlist-empty,
+html[data-theme='parchment'] .admin-unlock-bar,
+html[data-theme='parchment'] .drawer-sheet,
+html[data-theme='parchment'] .drawer-header,
+html[data-theme='parchment'] .drawer-footer,
+html[data-theme='parchment'] .quick-index-popover {
+  background-color: #fffbf6;
+  background-image: linear-gradient(180deg, #fffcf8 0%, #faf3ea 100%);
+  color: #1f0e10;
+}
+
+html[data-theme='parchment'] .floating-nav {
+  background-color: rgba(255, 251, 246, 0.95);
+  background-image: linear-gradient(180deg, rgba(255, 252, 248, 0.97), rgba(247, 239, 229, 0.95));
+}
+
+html[data-theme='parchment'] .field__input,
+html[data-theme='parchment'] .field__select,
+html[data-theme='parchment'] .field__textarea,
+html[data-theme='parchment'] .style-pill:not(.style-pill--active),
+html[data-theme='parchment'] .segmented-group,
+html[data-theme='parchment'] .vote-btn:not(.vote-btn--voted),
+html[data-theme='parchment'] .top-pill:not(.top-pill--accent),
+html[data-theme='parchment'] .btn--ghost,
+html[data-theme='parchment'] .drawer-close,
+html[data-theme='parchment'] .drawer-nav-btn {
+  background-color: #f4ebe0;
+  background-image: linear-gradient(180deg, #f6efe5 0%, #efe4d6 100%);
+  color: #1f0e10;
+}
+
+html[data-theme='parchment'] .synopsis-card,
+html[data-theme='parchment'] .status-badge {
+  background-image: linear-gradient(180deg, rgba(122, 20, 27, 0.08), rgba(122, 20, 27, 0.05));
+}
+
+html[data-theme='parchment'] .segmented-btn--active,
+html[data-theme='parchment'] .vote-btn--voted {
+  background-image: linear-gradient(135deg, #8e1720, #681017);
+  color: #faf3ea;
+}
+
+html[data-theme='theater'],
+html[data-theme='theater'] body {
+  color-scheme: only light;
+  background-color: #0b0406;
+  background-image: linear-gradient(180deg, #0b0406 0%, #150609 55%, #0c0406 100%);
+  color: #f7efe6;
+}
+
+html[data-theme='theater'] .app-shell {
+  background-color: #0b0406;
+  background-image: linear-gradient(180deg, #0b0406 0%, #160609 52%, #0c0406 100%);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition:
+    background-color 0.45s var(--ease-smooth),
+    color 0.45s var(--ease-smooth);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Subtle vintage 35mm cinema grain */
+.cinema-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.04;
+  background-image:
+    radial-gradient(rgba(255, 240, 220, 0.85) 0.55px, transparent 0.55px),
+    radial-gradient(rgba(122, 20, 27, 0.4) 0.5px, transparent 0.5px);
+  background-size: 4px 4px, 6px 6px;
+  background-position: 0 0, 2px 2px;
+  mix-blend-mode: overlay;
+}
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  isolation: isolate;
+}
+
+.main-stage {
+  position: relative;
+  z-index: 2;
+  padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px));
+}
+
+.container {
+  width: min(1080px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+/* =========================================================
+   Top Bar
+   ========================================================= */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  height: 60px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.top-bar__inner {
+  width: min(1140px, calc(100% - 28px));
+  height: 100%;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.top-bar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+
+.brand-seal {
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, #8e1720, #4a0a0f);
+  border: 1px solid rgba(230, 197, 144, 0.55);
+  color: #f7efe6;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-calligraphy);
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.brand-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+
+.brand-meta__title {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-meta__sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.top-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.top-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.top-pill:hover {
+  background: var(--crimson-tint);
+  border-color: var(--border-crimson);
+}
+
+.top-pill--accent {
+  background: linear-gradient(135deg, #8e1720, #681017);
+  border-color: rgba(230, 197, 144, 0.45);
+  color: #faf3ea;
+}
+
+.top-pill--accent:hover {
+  background: linear-gradient(135deg, #a61d28, #7a141b);
+}
+
+.top-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  overflow: hidden;
+}
+
+.top-progress__fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #8e1720, #e6c590);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress));
+  will-change: transform;
+}
+
+/* =========================================================
+   Stage Backdrop (余晖绯红幕布光晕 + 35mm 侧边胶片齿孔滚动轨)
+   ========================================================= */
+.stage-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.stage-bg__dusk {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.55;
+  transition:
+    background 1s var(--ease-smooth),
+    opacity 0.9s var(--ease-smooth);
+  will-change: transform;
+}
+
+.stage-bg__dusk--primary {
+  width: min(78vw, 760px);
+  height: min(68vw, 620px);
+  top: -12vh;
+  left: -10vw;
+  background: radial-gradient(circle, rgba(162, 42, 26, 0.46), rgba(82, 14, 20, 0.26) 55%, transparent 74%);
+  transform: translate3d(
+    calc(var(--scroll-progress) * 90px),
+    calc(var(--scroll-y) * -0.11),
+    0
+  );
+}
+
+.stage-bg__dusk--secondary {
+  width: min(70vw, 660px);
+  height: min(64vw, 600px);
+  bottom: -18vh;
+  right: -12vw;
+  background: radial-gradient(circle, rgba(132, 24, 30, 0.48), rgba(212, 155, 90, 0.14) 50%, transparent 72%);
+  transform: translate3d(
+    calc(var(--scroll-progress) * -80px),
+    calc(var(--scroll-y) * -0.08),
+    0
+  );
+}
+
+.stage-bg[data-mood='intermission'] .stage-bg__dusk--primary {
+  background: radial-gradient(circle, rgba(212, 155, 90, 0.34), rgba(66, 12, 18, 0.28) 54%, transparent 74%);
+}
+
+.stage-bg[data-mood='finale'] .stage-bg__dusk--primary {
+  background: radial-gradient(circle, rgba(176, 26, 36, 0.52), rgba(74, 10, 14, 0.3) 55%, transparent 74%);
+}
+
+:root[data-theme='parchment'] .stage-bg__dusk {
+  opacity: 0.16;
+}
+
+/* Delicate 35mm cinema film sprocket scroll track along right edge */
+.stage-bg__sprockets {
+  position: absolute;
+  top: -120px;
+  bottom: -120px;
+  right: 10px;
+  width: 14px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 14px,
+    rgba(230, 197, 144, 0.22) 14px,
+    rgba(230, 197, 144, 0.22) 24px,
+    transparent 24px,
+    transparent 38px
+  );
+  transform: translate3d(0, calc(var(--scroll-y) * -0.18), 0);
+  will-change: transform;
+}
+
+:root[data-theme='parchment'] .stage-bg__sprockets {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 14px,
+    rgba(110, 20, 27, 0.18) 14px,
+    rgba(110, 20, 27, 0.18) 24px,
+    transparent 24px,
+    transparent 38px
+  );
+}
+
+.stage-bg__horizon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: rgba(230, 197, 144, 0.16);
+}
+
+/* =========================================================
+   Hero Poster — 致敬《第二人生剧场》封面海报（左竖排书法 + 右 35mm 胶片带）
+   ========================================================= */
+.hero {
+  position: relative;
+  padding: 84px 0 44px;
+}
+
+.cinema-poster {
+  position: relative;
+  width: min(860px, 100%);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1.56fr 1fr;
+  min-height: 610px;
+  background: #0d0606;
+  border: 1px solid rgba(230, 197, 144, 0.28);
+  box-shadow: var(--shadow-elevated);
+  overflow: hidden;
+}
+
+.cinema-poster__left {
+  position: relative;
+  padding: clamp(24px, 4vw, 42px) clamp(20px, 3.6vw, 38px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(ellipse 95% 42% at 38% 68%, rgba(168, 56, 22, 0.65) 0%, rgba(102, 22, 16, 0.45) 45%, transparent 78%),
+    linear-gradient(180deg, #1b0607 0%, #3d0c0d 38%, #631912 66%, #0c0d07 84%, #090b06 100%);
+  color: #f8f1e8;
+  isolation: isolate;
+}
+
+/* Soft silhouette horizon at bottom of left poster panel */
+.cinema-poster__horizon-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24%;
+  background: linear-gradient(180deg, transparent 0%, rgba(8, 10, 6, 0.88) 38%, #070905 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cinema-poster__vertical-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-height: 410px;
+  padding: 6px 4px 16px;
+  transform: translate3d(0, calc(var(--scroll-y) * -0.045), 0);
+  will-change: transform;
+}
+
+.poster-v-sub {
+  writing-mode: vertical-rl;
+  font-family: var(--font-calligraphy);
+  font-size: clamp(20px, 3vw, 28px);
+  letter-spacing: 0.28em;
+  color: rgba(248, 241, 232, 0.86);
+  line-height: 1.4;
+}
+
+.poster-v-main-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 22px;
+}
+
+.poster-v-starline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.poster-v-title {
+  margin: 0;
+  writing-mode: vertical-rl;
+  font-family: var(--font-calligraphy);
+  font-weight: 400;
+  font-size: clamp(44px, 7.6vw, 68px);
+  letter-spacing: 0.22em;
+  line-height: 1.05;
+  color: #fff9f2;
+  text-shadow:
+    0 0 24px rgba(214, 48, 36, 0.52),
+    0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+.poster-v-mark {
+  writing-mode: vertical-rl;
+  font-family: var(--font-editorial-serif);
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  color: rgba(230, 197, 144, 0.84);
+}
+
+.cinema-poster__meta {
+  position: relative;
+  z-index: 2;
+  padding-top: 14px;
+  border-top: 1px solid rgba(248, 241, 232, 0.18);
+  font-family: var(--font-calligraphy);
+  color: #f4ebe0;
+}
+
+.cinema-poster__troupe {
+  margin: 0 0 8px;
+  font-size: clamp(18px, 2.8vw, 23px);
+  letter-spacing: 0.1em;
+}
+
+.cinema-poster__details {
+  margin: 0;
+  font-size: clamp(13.5px, 2vw, 16px);
+  line-height: 1.75;
+  color: rgba(244, 235, 224, 0.86);
+  letter-spacing: 0.06em;
+}
+
+/* Right-hand 35mm Cinema Film Reel with Sprocket Holes */
+.film-reel {
+  position: relative;
+  background: #0b0909;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 14px 14px 14px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.film-reel__sprockets {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 10px;
+  width: 16px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 12px,
+    #352925 12px,
+    #352925 28px,
+    transparent 28px,
+    transparent 44px
+  );
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.film-reel__track {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  transform: translate3d(0, calc(var(--scroll-y) * -0.06), 0);
+  will-change: transform;
+}
+
+.film-frame-btn {
+  position: relative;
+  padding: 0;
+  border: 1px solid rgba(230, 197, 144, 0.25);
+  background: #060505;
+  overflow: hidden;
+  aspect-ratio: 16 / 10.2;
+  text-align: left;
+  transition:
+    transform 0.28s var(--ease-out-expo),
+    border-color 0.25s ease;
+}
+
+.film-frame-btn:hover {
+  transform: scale(1.025);
+  border-color: var(--gold-soft);
+}
+
+.film-frame-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.05) saturate(0.95);
+}
+
+.film-frame-btn__label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px 8px 5px;
+  background: linear-gradient(180deg, transparent, rgba(8, 4, 5, 0.88));
+  font-size: 11px;
+  color: #f7efe6;
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Classic Poster Date Marquee Strip */
+.hero__marquee {
+  margin: 26px auto 0;
+  max-width: 860px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 24px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--crimson);
+}
+
+.marquee-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.marquee-date__year {
+  writing-mode: vertical-rl;
+  font-family: var(--font-editorial-serif);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--text-accent);
+}
+
+.marquee-date__day {
+  font-family: var(--font-editorial-serif);
+  font-size: clamp(32px, 5vw, 44px);
+  line-height: 0.95;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+}
+
+.marquee-date__time {
+  padding-left: 10px;
+  border-left: 1px solid var(--border-subtle);
+  font-family: var(--font-editorial-serif);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.marquee-venue {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.marquee-venue strong {
+  display: block;
+  font-size: 15px;
+  color: var(--text-primary);
+  letter-spacing: 0.03em;
+}
+
+.marquee-count {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-accent);
+  line-height: 1.6;
+}
+
+.hero__intro-grid {
+  margin: 34px auto 0;
+  max-width: 860px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 26px;
+  align-items: start;
+}
+
+.hero__intro-copy {
+  font-size: 14.5px;
+  line-height: 1.95;
+  color: var(--text-secondary);
+}
+
+.hero__intro-copy p {
+  margin: 0 0 12px;
+}
+
+.hero__cta-row {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition:
+    transform 0.2s var(--ease-out-expo),
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, #8e1720, #681017);
+  border-color: rgba(230, 197, 144, 0.35);
+  color: #faf3ea;
+}
+
+.btn--primary:hover {
+  background: linear-gradient(135deg, #a81e29, #7e151d);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.btn--ghost:hover {
+  border-color: var(--crimson-bright);
+  background: var(--crimson-tint);
+}
+
+.hero__act-index {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.act-step-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--crimson);
+  text-decoration: none;
+  color: inherit;
+  transition:
+    transform 0.25s var(--ease-out-expo),
+    border-color 0.25s ease;
+}
+
+.act-step-card:hover {
+  transform: translateX(4px);
+  border-color: var(--border-crimson);
+}
+
+.act-step-card__kicker {
+  font-family: var(--font-editorial-serif);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--text-accent);
+}
+
+.act-step-card__title {
+  font-family: var(--font-calligraphy);
+  font-size: 20px;
+  letter-spacing: 0.06em;
+}
+
+.act-step-card__meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   Act Playbill Section (丝绒绯红剧目卡 + 复古歌剧院视差窗)
+   ========================================================= */
+.act-section {
+  position: relative;
+  padding: clamp(58px, 9vw, 104px) 0 20px;
+  scroll-margin-top: 68px;
+  --stage-progress: 0;
+}
+
+.act-section__ghost {
+  position: absolute;
+  top: 24px;
+  right: max(3vw, 18px);
+  font-family: var(--font-editorial-serif);
+  font-style: italic;
+  font-size: clamp(92px, 18vw, 188px);
+  line-height: 0.88;
+  color: var(--ghost-num);
+  user-select: none;
+  pointer-events: none;
+  transform: translate3d(0, calc(var(--stage-progress) * -48px), 0);
+  will-change: transform;
+}
+
+.act-section--reverse .act-section__ghost {
+  right: auto;
+  left: max(3vw, 18px);
+}
+
+.act-poster-head {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.act-poster-head__title {
+  margin: 0;
+  font-family: var(--font-calligraphy);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(34px, 6vw, 52px);
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+  text-shadow: 0 0 24px var(--crimson-glow);
+}
+
+:root[data-theme='parchment'] .act-poster-head__title {
+  color: #6e141b;
+  text-shadow: none;
+}
+
+.act-poster-head__sub {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  color: var(--text-accent);
+}
+
+.act-poster-head__rule {
+  width: min(320px, 65%);
+  height: 1px;
+  margin: 14px auto 0;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+}
+
+.act-grid {
+  display: grid;
+  grid-template-columns: 0.84fr 1.16fr;
+  gap: clamp(20px, 4vw, 38px);
+  align-items: start;
+}
+
+.act-section--reverse .act-grid {
+  grid-template-columns: 1.16fr 0.84fr;
+}
+
+.act-section--reverse .act-art-col {
+  order: 2;
+}
+
+.act-section--reverse .act-card-col {
+  order: 1;
+}
+
+.act-art-col {
+  position: sticky;
+  top: 84px;
+}
+
+.stage-frame {
+  position: relative;
+  margin: 0;
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--crimson);
+  background: #120608;
+  overflow: hidden;
+  box-shadow: var(--shadow-elevated);
+  transform: translate3d(0, calc(var(--stage-progress) * -20px), 0);
+  will-change: transform;
+}
+
+.stage-frame__viewport {
+  aspect-ratio: 16 / 10.6;
+  overflow: hidden;
+}
+
+.stage-frame__img {
+  width: 100%;
+  height: 130%;
+  margin-top: -15%;
+  object-fit: cover;
+  transform: translate3d(0, calc(var(--stage-progress) * 40px), 0) scale(1.04);
+  will-change: transform;
+}
+
+.stage-frame__caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+.act-tagline {
+  margin: 16px 0 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--dusk-amber);
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--text-secondary);
+}
+
+/* Velvet Ruby Playbill Card (致敬海报半透明酒红磨砂卡片 + 象牙细横线) */
+.velvet-playbill {
+  background:
+    radial-gradient(ellipse 90% 45% at 85% 15%, rgba(164, 40, 32, 0.28), transparent 68%),
+    var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(230, 197, 144, 0.28);
+  border-radius: var(--radius-sm);
+  padding: clamp(20px, 3.6vw, 34px) clamp(18px, 3.2vw, 32px);
+  color: #f8f0e6;
+  box-shadow: 0 24px 64px rgba(34, 4, 7, 0.45);
+}
+
+.velvet-playbill__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(248, 240, 230, 0.22);
+  font-family: var(--font-editorial-serif);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: rgba(230, 197, 144, 0.88);
+}
+
+.playbill-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.playbill-item {
+  border-bottom: 1px solid rgba(248, 240, 230, 0.24);
+}
+
+.playbill-item:last-child {
+  border-bottom: none;
+}
+
+.playbill-item__btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 20px 10px;
+  color: inherit;
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  gap: 14px;
+  align-items: start;
+  border-radius: var(--radius-xs);
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s var(--ease-out-expo);
+}
+
+.playbill-item__btn:hover {
+  background: rgba(255, 244, 232, 0.08);
+  transform: translateX(4px);
+}
+
+.playbill-item__num {
+  font-family: var(--font-editorial-serif);
+  font-size: 22px;
+  line-height: 1.1;
+  color: var(--gold-soft);
+}
+
+.playbill-item__body {
+  min-width: 0;
+}
+
+.playbill-item__tracks {
+  font-family: var(--font-editorial-serif);
+  font-size: clamp(17px, 2.5vw, 20px);
+  font-weight: 600;
+  line-height: 1.35;
+  color: #fff9f2;
+  margin-bottom: 4px;
+}
+
+.playbill-item__musical-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.playbill-item__musical {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gold-soft);
+  letter-spacing: 0.04em;
+}
+
+.playbill-item__lang-tag {
+  font-size: 10.5px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(230, 197, 144, 0.42);
+  color: rgba(248, 240, 230, 0.88);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.playbill-item__cast {
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(248, 240, 230, 0.92);
+  margin-bottom: 6px;
+}
+
+.playbill-item__synopsis {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: rgba(248, 240, 230, 0.72);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.playbill-item__action {
+  padding-top: 4px;
+}
+
+/* High-contrast warm ivory button so every audience member instantly sees where to tap */
+.playbill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #fff8ef;
+  background-color: #fdf6ec;
+  background-image: linear-gradient(180deg, #fffaf2, #f9efe1);
+  color: #6b1118;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(24, 2, 4, 0.36);
+  transition:
+    transform 0.2s var(--ease-out-expo),
+    background-color 0.2s ease;
+}
+
+.playbill-item__btn:hover .playbill-chip {
+  background: #ffffff;
+  transform: translateX(2px);
+}
+
+/* =========================================================
+   Intermission Centerpiece (中场幕间剧场页 — 致敬海报 Image #1)
+   ========================================================= */
+.intermission-section {
+  position: relative;
+  padding: clamp(56px, 8vw, 96px) 0 20px;
+  scroll-margin-top: 68px;
+  --stage-progress: 0;
+}
+
+.intermission-stage {
+  position: relative;
+  width: min(880px, 100%);
+  margin-inline: auto;
+  border: 1px solid rgba(230, 197, 144, 0.32);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #0d0406;
+  color: #f9f2e9;
+  box-shadow: var(--shadow-elevated);
+  isolation: isolate;
+}
+
+.intermission-stage__bg {
+  position: absolute;
+  inset: -14% 0;
+  width: 100%;
+  height: 128%;
+  object-fit: cover;
+  opacity: 0.62;
+  transform: translate3d(0, calc(var(--stage-progress) * 32px), 0);
+  will-change: transform;
+  z-index: 0;
+}
+
+.intermission-stage__scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 75% at 50% 42%,
+    rgba(28, 7, 10, 0.34) 0%,
+    rgba(11, 3, 5, 0.86) 85%
+  );
+  z-index: 1;
+}
+
+.intermission-stage__content {
+  position: relative;
+  z-index: 2;
+  padding: clamp(46px, 8vw, 84px) clamp(22px, 5vw, 56px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.intermission-stage__kicker {
+  font-family: var(--font-editorial-serif);
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  color: var(--gold-soft);
+  margin: 0 0 10px;
+}
+
+.intermission-stage__heading {
+  margin: 0;
+  font-family: var(--font-calligraphy);
+  font-style: italic;
+  font-size: clamp(38px, 7vw, 54px);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: #fff9f2;
+  text-shadow: 0 0 26px rgba(214, 48, 36, 0.65);
+}
+
+.intermission-stage__troupe {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  color: rgba(249, 242, 233, 0.82);
+}
+
+.intermission-stage__rule {
+  width: min(360px, 74%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(249, 242, 233, 0.72), transparent);
+  margin: 24px 0 32px;
+}
+
+.intermission-stage__song {
+  margin: 0;
+  font-family: var(--font-editorial-serif);
+  font-size: clamp(26px, 5vw, 40px);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: #fffaf3;
+}
+
+.intermission-stage__cast {
+  margin: 18px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 3vw, 24px);
+  letter-spacing: 0.12em;
+  color: var(--gold-soft);
+}
+
+.intermission-stage__note {
+  margin: 18px auto 28px;
+  max-width: 520px;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: rgba(249, 242, 233, 0.8);
+}
+
+/* =========================================================
+   Multi-Track Musical Playbill Drawer (多唱段双语沉浸抽屉)
+   ========================================================= */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(8, 2, 4, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+  animation: fadeIn 0.22s ease;
+}
+
+.drawer-sheet {
+  width: min(620px, 100%);
+  height: 100%;
+  background: var(--bg-elevated);
+  border-left: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.65);
+  animation: slideInRight 0.32s var(--ease-out-expo);
+}
+
+.drawer-header {
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.drawer-header__meta {
+  min-width: 0;
+}
+
+.drawer-header__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--text-accent);
+  margin-bottom: 6px;
+}
+
+.drawer-header__title {
+  margin: 0;
+  font-family: var(--font-calligraphy);
+  font-size: clamp(28px, 5vw, 36px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.drawer-header__orig {
+  font-family: var(--font-editorial-serif);
+  font-style: italic;
+  font-size: 0.52em;
+  margin-left: 10px;
+  opacity: 0.72;
+}
+
+.drawer-header__cast {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.drawer-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.drawer-close:hover {
+  background: var(--crimson-tint);
+  border-color: var(--border-crimson);
+}
+
+/* Multi-track tabs inside drawer (e.g. 风声: 迷雾 / 知己 / 玉石俱碎) */
+.track-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.track-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.track-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.track-tab--active {
+  background: linear-gradient(135deg, #8e1720, #681017);
+  border-color: rgba(230, 197, 144, 0.5);
+  color: #faf3ea;
+}
+
+.drawer-toolbar {
+  padding: 10px 22px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.segmented-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+}
+
+.segmented-btn {
+  border: none;
+  background: transparent;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.segmented-btn--active {
+  background: var(--crimson);
+  color: #faf3ea;
+  font-weight: 700;
+}
+
+.drawer-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px 24px 36px;
+  overscroll-behavior: contain;
+}
+
+.synopsis-card {
+  padding: 14px 16px;
+  border-left: 3px solid var(--crimson);
+  background: var(--crimson-tint);
+  margin-bottom: 22px;
+}
+
+.synopsis-card__title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-accent);
+  letter-spacing: 0.06em;
+}
+
+.synopsis-card__text {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-primary);
+}
+
+.synopsis-card__credits {
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.track-heading-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.track-heading-bar__name {
+  margin: 0;
+  font-family: var(--font-editorial-serif);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.track-heading-bar__zh {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--text-accent);
+}
+
+.scene-guide-box {
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-xs);
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.lyrics-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  line-height: 1.85;
+  color: var(--text-primary);
+}
+
+.lyrics-body[data-size='sm'] {
+  font-size: 14.5px;
+}
+
+.lyrics-body[data-size='md'] {
+  font-size: 16.5px;
+}
+
+.lyrics-body[data-size='lg'] {
+  font-size: 19.5px;
+}
+
+.lyrics-stanza {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lyrics-speaker {
+  font-family: var(--font-mono);
+  font-size: 0.76em;
+  letter-spacing: 0.08em;
+  color: var(--text-accent);
+  margin-bottom: 2px;
+}
+
+.lyrics-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lyrics-zh {
+  font-size: 0.84em;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.drawer-footer {
+  padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.drawer-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  font-size: 12px;
+  max-width: 46%;
+}
+
+.drawer-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.drawer-nav-btn:not(:disabled):hover {
+  border-color: var(--border-crimson);
+  background: var(--crimson-tint);
+}
+
+.drawer-nav-btn__label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =========================================================
+   Ticket Studio & Cloud Wishlist Sections
+   ========================================================= */
+.feature-section {
+  position: relative;
+  padding: clamp(56px, 8vw, 96px) 0 24px;
+  scroll-margin-top: 68px;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 26px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-header__kicker {
+  font-family: var(--font-editorial-serif);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-accent);
+  margin: 0 0 6px;
+}
+
+.section-header__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 4.2vw, 34px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.section-header__desc {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  max-width: 590px;
+  line-height: 1.7;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-crimson);
+  background: var(--crimson-tint);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ticket-grid,
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.96fr;
+  gap: 26px;
+  align-items: start;
+}
+
+.ticket-form-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--crimson);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+}
+
+.field__input,
+.field__select,
+.field__textarea {
+  width: 100%;
+  color-scheme: only light;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.field__input::placeholder,
+.field__textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.field__input:focus,
+.field__select:focus,
+.field__textarea:focus {
+  border-color: var(--dusk-amber);
+}
+
+.style-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.style-pill {
+  padding: 10px 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  border-radius: var(--radius-xs);
+  transition: all 0.2s ease;
+}
+
+.style-pill--active {
+  border-color: rgba(230, 197, 144, 0.6);
+  background: linear-gradient(135deg, #8e1720, #681017);
+  color: #faf3ea;
+}
+
+.ticket-preview-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.ticket-preview-frame {
+  width: min(390px, 100%);
+  border: 1px solid var(--border-strong);
+  background: #0d0507;
+  box-shadow: var(--shadow-elevated);
+  overflow: hidden;
+}
+
+.ticket-preview-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ticket-preview-tip {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 0;
+}
+
+/* Wishlist cards & Admin */
+.admin-unlock-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-crimson);
+}
+
+.admin-unlock-bar .field__input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.wishlist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wishlist-empty {
+  padding: 36px 22px;
+  background: var(--bg-elevated);
+  border: 1px dashed var(--border-strong);
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  line-height: 1.85;
+}
+
+.wish-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.wish-card:hover {
+  border-color: var(--border-crimson);
+}
+
+.wish-card__rank {
+  font-family: var(--font-editorial-serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-accent);
+  width: 24px;
+  flex-shrink: 0;
+}
+
+.wish-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.wish-card__title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.wish-card__artist {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-left: 8px;
+}
+
+.wish-card__note {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.wish-card__author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.wish-card__author-id {
+  color: var(--text-accent);
+  font-weight: 600;
+}
+
+.vote-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.vote-btn--voted {
+  background: var(--crimson);
+  border-color: rgba(230, 197, 144, 0.5);
+  color: #faf3ea;
+}
+
+.admin-edit-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  color: var(--text-secondary);
+}
+
+.admin-icon-btn:hover {
+  border-color: var(--border-crimson);
+  background: var(--crimson-tint);
+  color: var(--text-primary);
+}
+
+.admin-icon-btn--danger:hover {
+  border-color: rgba(255, 93, 115, 0.6);
+  background: rgba(255, 93, 115, 0.14);
+  color: #ff6b81;
+}
+
+/* =========================================================
+   Footer & Crimson-Gold Troupe WeChat QR
+   ========================================================= */
+.curtain-footer {
+  margin-top: 64px;
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+.triptych {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.triptych__item {
+  position: relative;
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--crimson);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #100507;
+}
+
+.triptych__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.curtain-footer__box {
+  position: relative;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(138, 24, 28, 0.55), transparent 72%),
+    #110507;
+  border: 1px solid rgba(230, 197, 144, 0.3);
+  padding: clamp(28px, 5vw, 48px) 24px;
+  text-align: center;
+  color: #f6ede4;
+}
+
+.curtain-footer__quote {
+  margin: 0 auto 22px;
+  max-width: 560px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1.9;
+  color: rgba(246, 237, 228, 0.88);
+}
+
+.curtain-footer__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 22px;
+  border-top: 1px solid rgba(230, 197, 144, 0.32);
+  border-bottom: 1px solid rgba(230, 197, 144, 0.32);
+  margin-bottom: 24px;
+}
+
+.wechat-qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.wechat-qr-box__frame {
+  width: 136px;
+  height: 136px;
+  padding: 6px;
+  background-color: #faf4ec;
+  background-image: linear-gradient(180deg, #fcf7f0, #f8efe4);
+  border: 2px solid #d49b5a;
+  border-radius: 6px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.wechat-qr-box__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.wechat-qr-box__label {
+  margin: 0;
+  font-size: 12.5px;
+  color: rgba(246, 237, 228, 0.84);
+  letter-spacing: 0.05em;
+}
+
+.curtain-footer__disclaimer {
+  margin: 20px auto 0;
+  max-width: 520px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: rgba(246, 237, 228, 0.56);
+}
+
+/* =========================================================
+   Floating Bottom Theatre Navigation Capsule
+   ========================================================= */
+.floating-nav-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(14px, env(safe-area-inset-bottom, 14px));
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  padding-inline: 12px;
+}
+
+.floating-nav {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.48);
+  max-width: 100%;
+}
+
+.floating-nav__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.floating-nav__btn:hover {
+  color: var(--text-primary);
+  background: var(--crimson-tint);
+}
+
+.floating-nav__btn--active {
+  background: linear-gradient(135deg, #8e1720, #681017);
+  color: #faf3ea;
+}
+
+.quick-index-popover {
+  position: fixed;
+  left: 50%;
+  bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(440px, calc(100vw - 24px));
+  max-height: min(64vh, 500px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-elevated);
+  z-index: 55;
+  padding: 14px;
+}
+
+.quick-index__act-title {
+  font-family: var(--font-editorial-serif);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--text-accent);
+  padding: 8px 8px 4px;
+}
+
+.quick-index__item {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-radius: var(--radius-xs);
+  font-size: 13px;
+}
+
+.quick-index__item:hover {
+  background: var(--crimson-tint);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(32px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 860px) {
+  .cinema-poster {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .cinema-poster__vertical-stage {
+    min-height: 330px;
+  }
+
+  .film-reel {
+    border-left: none;
+    border-top: 1px solid rgba(230, 197, 144, 0.22);
+    padding: 26px 12px 12px;
+  }
+
+  .film-reel__sprockets {
+    top: 7px;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 12px;
+    background-image: repeating-linear-gradient(
+      to right,
+      transparent 0px,
+      transparent 10px,
+      #3a2b26 10px,
+      #3a2b26 24px,
+      transparent 24px,
+      transparent 38px
+    );
+  }
+
+  .film-reel__track {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 10px;
+    transform: none;
+    scrollbar-width: none;
+  }
+
+  .film-reel__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .film-frame-btn {
+    flex: 0 0 162px;
+  }
+
+  .hero__marquee {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 16px 18px;
+  }
+
+  .marquee-count {
+    text-align: left;
+  }
+
+  .hero__intro-grid,
+  .act-grid,
+  .act-section--reverse .act-grid,
+  .ticket-grid,
+  .wishlist-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .act-section--reverse .act-art-col,
+  .act-section--reverse .act-card-col {
+    order: initial;
+  }
+
+  .act-art-col {
+    position: static;
+  }
+
+  .stage-bg__sprockets {
+    display: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .top-pill__label-hide-sm {
+    display: none;
+  }
+
+  .field-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Prevent iOS Safari input auto-zoom */
+  .field__input,
+  .field__select,
+  .field__textarea {
+    font-size: 16px;
+  }
+
+  .hero {
+    padding: 74px 0 32px;
+  }
+
+  .playbill-item__btn {
+    grid-template-columns: 30px 1fr;
+    padding: 16px 6px;
+  }
+
+  .playbill-item__action {
+    grid-column: 2;
+    padding-top: 8px;
+  }
+
+  .floating-nav {
+    gap: 2px;
+    padding: 5px;
+  }
+
+  .floating-nav__btn {
+    padding: 0 10px;
+  }
+
+  .triptych {
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .stage-bg__dusk,
+  .stage-bg__sprockets,
+  .cinema-poster__vertical-stage,
+  .film-reel__track,
+  .stage-frame,
+  .stage-frame__img,
+  .intermission-stage__bg,
+  .act-section__ghost {
+    transform: none !important;
+  }
+}

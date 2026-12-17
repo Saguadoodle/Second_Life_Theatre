@@ -1,0 +1,73 @@
+:root {
+  --crimson: #7a141b;
+  --crimson-deep: #43090d;
+  --crimson-bright: #c4362c;
+  --dusk-amber: #d49b5a;
+  --gold-soft: #e6c590;
+  --crimson-glow: rgba(196, 46, 36, 0.42);
+  --crimson-tint: rgba(196, 54, 44, 0.14);
+
+  /* 100% zero-network native editorial & calligraphy font stacks (instant load in China without VPN) */
+  --font-display: 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', Georgia, serif;
+  --font-calligraphy: 'Kaiti SC', 'STKaiti', 'KaiTi', 'BiauKai', 'Songti SC', serif;
+  --font-editorial-serif: 'Baskerville', 'Didot', 'Bodoni 72', 'Songti SC', Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  --scroll-y: 0px;
+  --scroll-progress: 0;
+}
+
+/* 丝绒剧场模式（默认 · 礼堂熄灯护眼，由页面自身绘制深红幕布底色） */
+:root[data-theme='theater'] {
+  color-scheme: only light;
+  --bg-canvas: #0b0406;
+  --bg-elevated: #17080b;
+  --bg-card: rgba(76, 15, 20, 0.74);
+  --bg-card-solid: #24090d;
+  --bg-card-hover: rgba(114, 23, 29, 0.84);
+  --bg-glass: rgba(14, 5, 7, 0.86);
+
+  --text-primary: #f7efe6;
+  --text-secondary: #d4c0b0;
+  --text-muted: #9c8276;
+  --text-accent: #e6c590;
+
+  --border-subtle: rgba(247, 239, 230, 0.14);
+  --border-strong: rgba(230, 197, 144, 0.34);
+  --border-crimson: rgba(212, 155, 90, 0.45);
+
+  --ghost-num: rgba(230, 197, 144, 0.055);
+  --shadow-elevated: 0 26px 70px rgba(0, 0, 0, 0.72);
+}
+
+/* 羊皮纸画报模式（复古象牙纸 × 深绯红压印，彻底阻断微信/iOS深色模式反色） */
+:root[data-theme='parchment'] {
+  color-scheme: only light;
+  --bg-canvas: #f5eee4;
+  --bg-elevated: #fffbf6;
+  --bg-card: #6e141b;
+  --bg-card-solid: #fffbf6;
+  --bg-card-hover: #7f1820;
+  --bg-glass: rgba(248, 242, 233, 0.92);
+
+  --text-primary: #1f0e10;
+  --text-secondary: #523739;
+  --text-muted: #7c5e60;
+  --text-accent: #7a141b;
+
+  --border-subtle: rgba(110, 20, 27, 0.16);
+  --border-strong: rgba(110, 20, 27, 0.34);
+  --border-crimson: rgba(110, 20, 27, 0.48);
+
+  --ghost-num: rgba(110, 20, 27, 0.065);
+  --shadow-elevated: 0 20px 54px rgba(64, 12, 16, 0.16);
+}
