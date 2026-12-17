@@ -27,7 +27,7 @@ export function useThemeMode(): {
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', mode === 'theater' ? '#0B0406' : '#F5EEE4');
+      metaTheme.setAttribute('content', mode === 'theater' ? '#1A0811' : '#F2E8D8');
     }
 
     try {

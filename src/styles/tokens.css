@@ -24,13 +24,15 @@
 }
 
 :root {
-  --crimson: #7a141b;
-  --crimson-deep: #43090d;
-  --crimson-bright: #c4362c;
-  --dusk-amber: #d49b5a;
-  --gold-soft: #e6c590;
-  --crimson-glow: rgba(196, 46, 36, 0.42);
-  --crimson-tint: rgba(196, 54, 44, 0.14);
+  /* 酒红 × 勃艮第红 × 暗紫苑红 × 香槟米色 */
+  --crimson: #7e1c31;
+  --crimson-deep: #4c0f20;
+  --crimson-bright: #9e2740;
+  --aster-deep: #2b0d1b;
+  --dusk-amber: #d4be9b;
+  --gold-soft: #e8d7bc;
+  --crimson-glow: rgba(146, 34, 58, 0.44);
+  --crimson-tint: rgba(126, 28, 49, 0.18);
 
   /* Self-hosted Broadway serif + native literary CJK stacks (0 external CDN) */
   --font-display: 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', Georgia, serif;
@@ -51,48 +53,48 @@
   --scroll-progress: 0;
 }
 
-/* 丝绒剧场模式（默认 · 礼堂熄灯护眼，由页面自身绘制深红幕布底色） */
+/* 丝绒剧场模式（默认 · 暗紫苑红 × 勃艮第红 × 酒红明暗丝绒底色，香槟米色对照） */
 :root[data-theme='theater'] {
   color-scheme: only light;
-  --bg-canvas: #0b0406;
-  --bg-elevated: #17080b;
-  --bg-card: rgba(76, 15, 20, 0.74);
-  --bg-card-solid: #24090d;
-  --bg-card-hover: rgba(114, 23, 29, 0.84);
-  --bg-glass: rgba(14, 5, 7, 0.86);
+  --bg-canvas: #1a0811;
+  --bg-elevated: #270e1a;
+  --bg-card: rgba(88, 20, 38, 0.72);
+  --bg-card-solid: #311121;
+  --bg-card-hover: rgba(120, 28, 50, 0.84);
+  --bg-glass: rgba(28, 10, 19, 0.86);
 
-  --text-primary: #f7efe6;
-  --text-secondary: #d4c0b0;
-  --text-muted: #9c8276;
-  --text-accent: #e6c590;
+  --text-primary: #f4ebdd;
+  --text-secondary: #dccab4;
+  --text-muted: #ae9388;
+  --text-accent: #e8d7bc;
 
-  --border-subtle: rgba(247, 239, 230, 0.14);
-  --border-strong: rgba(230, 197, 144, 0.34);
-  --border-crimson: rgba(212, 155, 90, 0.45);
+  --border-subtle: rgba(232, 215, 188, 0.16);
+  --border-strong: rgba(232, 215, 188, 0.38);
+  --border-crimson: rgba(212, 190, 155, 0.46);
 
-  --ghost-num: rgba(230, 197, 144, 0.055);
-  --shadow-elevated: 0 26px 70px rgba(0, 0, 0, 0.72);
+  --ghost-num: rgba(232, 215, 188, 0.06);
+  --shadow-elevated: 0 26px 70px rgba(14, 3, 9, 0.68);
 }
 
-/* 羊皮纸画报模式（复古象牙纸 × 深绯红压印，彻底阻断微信/iOS深色模式反色） */
+/* 香槟米色画报模式（复古香槟米纸 × 勃艮第酒红与暗紫苑红压印，彻底阻断微信/iOS深色模式反色） */
 :root[data-theme='parchment'] {
   color-scheme: only light;
-  --bg-canvas: #f5eee4;
-  --bg-elevated: #fffbf6;
-  --bg-card: #6e141b;
-  --bg-card-solid: #fffbf6;
-  --bg-card-hover: #7f1820;
-  --bg-glass: rgba(248, 242, 233, 0.92);
+  --bg-canvas: #f2e8d8;
+  --bg-elevated: #fbf5eb;
+  --bg-card: #6e172a;
+  --bg-card-solid: #fbf5eb;
+  --bg-card-hover: #821d33;
+  --bg-glass: rgba(246, 238, 224, 0.93);
 
-  --text-primary: #1f0e10;
-  --text-secondary: #523739;
-  --text-muted: #7c5e60;
-  --text-accent: #7a141b;
+  --text-primary: #2a0e1a;
+  --text-secondary: #5c3642;
+  --text-muted: #84606b;
+  --text-accent: #78192e;
 
-  --border-subtle: rgba(110, 20, 27, 0.16);
-  --border-strong: rgba(110, 20, 27, 0.34);
-  --border-crimson: rgba(110, 20, 27, 0.48);
+  --border-subtle: rgba(114, 24, 45, 0.17);
+  --border-strong: rgba(114, 24, 45, 0.36);
+  --border-crimson: rgba(114, 24, 45, 0.5);
 
-  --ghost-num: rgba(110, 20, 27, 0.065);
-  --shadow-elevated: 0 20px 54px rgba(64, 12, 16, 0.16);
+  --ghost-num: rgba(102, 22, 42, 0.068);
+  --shadow-elevated: 0 20px 54px rgba(56, 12, 26, 0.15);
 }
