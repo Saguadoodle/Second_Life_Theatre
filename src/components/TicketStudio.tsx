@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Download, RefreshCw, Sparkles, Ticket } from 'lucide-react';
+import { Download, Sparkles, Ticket } from 'lucide-react';
 import type { MusicalProduction, PlaybillData } from '../types/playbill';
 import {
-  getStillSrcForProduction,
   renderTheatreTicketCanvas,
   TICKET_LAYOUTS,
   TICKET_PALETTES,
@@ -16,13 +15,6 @@ interface TicketStudioProps {
   productions: MusicalProduction[];
   selectedProductionId: string;
   onSelectProductionId: (id: string) => void;
-}
-
-function generateSeatCode(): { row: string; seat: string; serial: string } {
-  const rowNum = String(Math.floor(Math.random() * 12) + 1).padStart(2, '0');
-  const seatNum = String(Math.floor(Math.random() * 26) + 1).padStart(2, '0');
-  const serialNum = String(Math.floor(1000 + Math.random() * 8999));
-  return { row: rowNum, seat: seatNum, serial: `SL-2612-${serialNum}` };
 }
 
 function loadImage(src: string): Promise<HTMLImageElement | null> {
@@ -43,21 +35,20 @@ export function TicketStudio({
   // All audience input fields start strictly empty (placeholders guide input).
   const [audienceId, setAudienceId] = useState('');
   const [signature, setSignature] = useState('');
+  const [seatText, setSeatText] = useState('');
   const [customMessage, setCustomMessage] = useState('');
   const [layout, setLayout] = useState<TicketLayoutId>('proscenium');
-  const [paletteId, setPaletteId] = useState<TicketPaletteId>('velvet');
-  const [seat, setSeat] = useState(() => generateSeatCode());
+  const [paletteId, setPaletteId] = useState<TicketPaletteId>('oxblood');
   const [previewUrl, setPreviewUrl] = useState('');
   const [fontsReady, setFontsReady] = useState(false);
 
-  const [baseAssets, setBaseAssets] = useState<Omit<TicketAssetPack, 'stillImg'>>({
+  const [assets, setAssets] = useState<TicketAssetPack>({
     duskSky: null,
     titleV: null,
     titleChars: null,
     troupeCalligraphy: null,
     fourSeasonsH: null,
   });
-  const [stillImg, setStillImg] = useState<HTMLImageElement | null>(null);
 
   const selectedProduction = useMemo(
     () =>
@@ -77,7 +68,7 @@ export function TicketStudio({
       loadImage('./media/ticket/calligraphy-fourseasons-h.png'),
     ]).then(([duskSky, titleV, titleChars, troupeCalligraphy, fourSeasonsH]) => {
       if (!mounted) return;
-      setBaseAssets({
+      setAssets({
         duskSky,
         titleV,
         titleChars,
@@ -105,19 +96,6 @@ export function TicketStudio({
     };
   }, []);
 
-  // Load matching film/stage still whenever selected musical changes
-  useEffect(() => {
-    if (!selectedProduction) return;
-    let active = true;
-    const stillSrc = getStillSrcForProduction(selectedProduction);
-    void loadImage(stillSrc).then((img) => {
-      if (active) setStillImg(img);
-    });
-    return () => {
-      active = false;
-    };
-  }, [selectedProduction]);
-
   useEffect(() => {
     if (!selectedProduction) return;
     const dataUrl = renderTheatreTicketCanvas({
@@ -126,10 +104,10 @@ export function TicketStudio({
       audienceId,
       signature,
       message: customMessage,
+      seatText,
       layout,
       paletteId,
-      seat,
-      assets: { ...baseAssets, stillImg },
+      assets,
     });
     setPreviewUrl(dataUrl);
   }, [
@@ -138,11 +116,10 @@ export function TicketStudio({
     audienceId,
     signature,
     customMessage,
+    seatText,
     layout,
     paletteId,
-    seat,
-    baseAssets,
-    stillImg,
+    assets,
     fontsReady,
   ]);
 
@@ -150,7 +127,7 @@ export function TicketStudio({
     if (!previewUrl) return;
     const link = document.createElement('a');
     link.href = previewUrl;
-    link.download = `第二人生剧场纪念戏票-${layout}-${paletteId}-${seat.serial}.png`;
+    link.download = `第二人生剧场纪念戏票-${layout}-${paletteId}.png`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -170,7 +147,7 @@ export function TicketStudio({
               印制你的「第二人生」复古戏票
             </h2>
             <p className="section-header__desc">
-              三款截然不同的剧场典藏版式 × 五套明暗主题配色自由混搭，融入官方手写书法、35mm 胶片剧照与烫金团徽，实时生成你的专属电子纪念票。
+              三款截然不同的剧场版式 × 五套暗调典藏与茶染羊皮纸配色自由混搭；每部剧目均配有专属铜版线刻纹样，填写座位还会在票面加盖专属席位印章。
             </p>
           </div>
 
@@ -208,7 +185,7 @@ export function TicketStudio({
             </div>
 
             <div className="field">
-              <span className="field__label">色彩与纸墨配色（5 套明暗方案可自由搭配）</span>
+              <span className="field__label">暗调纸墨与肌理配色（5 套方案自由搭配）</span>
               <div
                 className="palette-swatches"
                 role="radiogroup"
@@ -259,26 +236,40 @@ export function TicketStudio({
                   value={signature}
                   onChange={(e) => setSignature(e.target.value)}
                   maxLength={32}
-                  placeholder="例如：临港117第一排观众 / 音乐剧爱好者"
+                  placeholder="例如：临港117观众 / 音乐剧爱好者"
                 />
               </label>
             </div>
 
-            <label className="field">
-              <span className="field__label">今晚最心动剧目</span>
-              <select
-                className="field__select"
-                value={selectedProduction?.id ?? ''}
-                onChange={(e) => onSelectProductionId(e.target.value)}
-              >
-                {productions.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    #{String(item.order).padStart(2, '0')} 《{item.musicalTitle}》 —{' '}
-                    {item.tracksHeadline}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <div className="field-row-2">
+              <label className="field">
+                <span className="field__label">今晚最心动剧目（附专属线刻纹样）</span>
+                <select
+                  className="field__select"
+                  value={selectedProduction?.id ?? ''}
+                  onChange={(e) => onSelectProductionId(e.target.value)}
+                >
+                  {productions.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      #{String(item.order).padStart(2, '0')} 《{item.musicalTitle}》 —{' '}
+                      {item.tracksHeadline}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="field">
+                <span className="field__label">你的座位（选填 · 填写后加盖席位印章）</span>
+                <input
+                  type="text"
+                  className="field__input"
+                  value={seatText}
+                  onChange={(e) => setSeatText(e.target.value)}
+                  maxLength={18}
+                  placeholder="例如：3排 12座 / 前排居中（留空不印）"
+                />
+              </label>
+            </div>
 
             <label className="field">
               <span className="field__label">留一句话 / 票面金句</span>
@@ -300,14 +291,6 @@ export function TicketStudio({
               >
                 <Download size={15} />
                 <span>下载高清 PNG 戏票</span>
-              </button>
-              <button
-                type="button"
-                className="btn btn--ghost"
-                onClick={() => setSeat(generateSeatCode())}
-              >
-                <RefreshCw size={14} />
-                <span>换一个纪念席位</span>
               </button>
             </div>
           </div>
