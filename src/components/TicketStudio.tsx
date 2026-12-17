@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Download, Sparkles, Ticket } from 'lucide-react';
 import type { MusicalProduction, PlaybillData } from '../types/playbill';
 import {
+  getStageArtForProduction,
   renderTheatreTicketCanvas,
   TICKET_LAYOUTS,
   TICKET_PALETTES,
@@ -42,13 +43,16 @@ export function TicketStudio({
   const [previewUrl, setPreviewUrl] = useState('');
   const [fontsReady, setFontsReady] = useState(false);
 
-  const [assets, setAssets] = useState<TicketAssetPack>({
+  const [baseAssets, setBaseAssets] = useState<
+    Omit<TicketAssetPack, 'stageArtImg'>
+  >({
     duskSky: null,
     titleV: null,
     titleChars: null,
     troupeCalligraphy: null,
     fourSeasonsH: null,
   });
+  const [stageArtImg, setStageArtImg] = useState<HTMLImageElement | null>(null);
 
   const selectedProduction = useMemo(
     () =>
@@ -68,7 +72,7 @@ export function TicketStudio({
       loadImage('./media/ticket/calligraphy-fourseasons-h.png'),
     ]).then(([duskSky, titleV, titleChars, troupeCalligraphy, fourSeasonsH]) => {
       if (!mounted) return;
-      setAssets({
+      setBaseAssets({
         duskSky,
         titleV,
         titleChars,
@@ -96,6 +100,19 @@ export function TicketStudio({
     };
   }, []);
 
+  // Load matching cohesive fine-art stage photograph for 35mm Cinema layout
+  useEffect(() => {
+    if (!selectedProduction) return;
+    let active = true;
+    const src = getStageArtForProduction(selectedProduction);
+    void loadImage(src).then((img) => {
+      if (active) setStageArtImg(img);
+    });
+    return () => {
+      active = false;
+    };
+  }, [selectedProduction]);
+
   useEffect(() => {
     if (!selectedProduction) return;
     const dataUrl = renderTheatreTicketCanvas({
@@ -107,7 +124,7 @@ export function TicketStudio({
       seatText,
       layout,
       paletteId,
-      assets,
+      assets: { ...baseAssets, stageArtImg },
     });
     setPreviewUrl(dataUrl);
   }, [
@@ -119,7 +136,8 @@ export function TicketStudio({
     seatText,
     layout,
     paletteId,
-    assets,
+    baseAssets,
+    stageArtImg,
     fontsReady,
   ]);
 
@@ -147,7 +165,7 @@ export function TicketStudio({
               印制你的「第二人生」复古戏票
             </h2>
             <p className="section-header__desc">
-              三款截然不同的剧场版式 × 五套暗调典藏与茶染羊皮纸配色自由混搭；每部剧目均配有专属铜版线刻纹样，填写座位还会在票面加盖专属席位印章。
+              三款截然不同的剧场版式 × 五套暮色典藏与茶染羊皮配色自由混搭；融入官方手写书法、剧场光影剧照与烫金火漆团徽，填写座位即可加盖专属席位印章。
             </p>
           </div>
 
@@ -185,7 +203,7 @@ export function TicketStudio({
             </div>
 
             <div className="field">
-              <span className="field__label">暗调纸墨与肌理配色（5 套方案自由搭配）</span>
+              <span className="field__label">色彩与纸墨配色（5 套方案自由搭配）</span>
               <div
                 className="palette-swatches"
                 role="radiogroup"
@@ -243,7 +261,7 @@ export function TicketStudio({
 
             <div className="field-row-2">
               <label className="field">
-                <span className="field__label">今晚最心动剧目（附专属线刻纹样）</span>
+                <span className="field__label">今晚最心动剧目</span>
                 <select
                   className="field__select"
                   value={selectedProduction?.id ?? ''}

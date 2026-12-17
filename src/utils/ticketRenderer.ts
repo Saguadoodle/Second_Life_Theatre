@@ -1,7 +1,7 @@
 import type { MusicalProduction, PlaybillData } from '../types/playbill';
 
 export type TicketLayoutId = 'proscenium' | 'cinema' | 'bookplate';
-export type TicketPaletteId = 'oxblood' | 'noir' | 'umber' | 'vellum' | 'plum';
+export type TicketPaletteId = 'oxblood' | 'navy' | 'umber' | 'plum' | 'vellum';
 
 export interface TicketLayoutMeta {
   id: TicketLayoutId;
@@ -34,9 +34,9 @@ export interface TicketPalette {
   notchBg: string;
   filmRail: string;
   sprocket: string;
+  photoTint: string;
   glow: string;
   curtainDark: string;
-  curtainMid: string;
   useDuskSky: boolean;
 }
 
@@ -46,18 +46,19 @@ export interface TicketAssetPack {
   titleChars: HTMLImageElement | null;
   troupeCalligraphy: HTMLImageElement | null;
   fourSeasonsH: HTMLImageElement | null;
+  stageArtImg: HTMLImageElement | null;
 }
 
 export const TICKET_LAYOUTS: TicketLayoutMeta[] = [
   {
     id: 'proscenium',
     name: '歌剧大幕',
-    subtitle: '拱门帷幔 · 雕版剧目徽章',
+    subtitle: '拱门帷幔 · 经典双联排印',
   },
   {
     id: 'cinema',
     name: '35mm 胶片',
-    subtitle: '胶片线刻画框 · 竖排书法',
+    subtitle: '剧场光影剧照 · 竖排书法',
   },
   {
     id: 'bookplate',
@@ -70,91 +71,91 @@ export const TICKET_PALETTES: TicketPalette[] = [
   {
     id: 'oxblood',
     name: '暮红丝绒',
-    englishName: 'Smoked Oxblood',
+    englishName: 'Velvet Claret',
     isLight: false,
-    swatchPrimary: '#2D0D12',
-    swatchAccent: '#CAA978',
-    bgTop: '#130608',
-    bgMid: '#2A0C11',
-    bgBottom: '#0D0406',
-    vignetteEdge: 'rgba(6, 2, 3, 0.56)',
-    ink: '#EFE6D8',
-    subInk: 'rgba(239, 230, 216, 0.78)',
-    muted: 'rgba(220, 203, 184, 0.54)',
-    accent: '#C9A776',
-    accentSoft: 'rgba(201, 167, 118, 0.12)',
-    border: 'rgba(201, 167, 118, 0.52)',
-    borderFine: 'rgba(201, 167, 118, 0.24)',
-    cardBg: 'rgba(13, 4, 6, 0.52)',
-    sealBg: '#461017',
-    sealInk: '#E7CFA4',
-    stampColor: '#D6A87C',
-    notchBg: '#080304',
-    filmRail: '#090405',
-    sprocket: '#32191C',
-    glow: 'rgba(168, 86, 62, 0.16)',
-    curtainDark: '#160407',
-    curtainMid: '#2E0A10',
+    swatchPrimary: '#52151E',
+    swatchAccent: '#E2C38E',
+    bgTop: '#330D13',
+    bgMid: '#541620',
+    bgBottom: '#23080D',
+    vignetteEdge: 'rgba(18, 4, 7, 0.44)',
+    ink: '#F8F0E4',
+    subInk: 'rgba(248, 240, 228, 0.84)',
+    muted: 'rgba(235, 218, 198, 0.62)',
+    accent: '#E2C38E',
+    accentSoft: 'rgba(226, 195, 142, 0.14)',
+    border: 'rgba(226, 195, 142, 0.56)',
+    borderFine: 'rgba(226, 195, 142, 0.28)',
+    cardBg: 'rgba(30, 7, 11, 0.46)',
+    sealBg: '#6B1A26',
+    sealInk: '#F4DCB2',
+    stampColor: '#E8C690',
+    notchBg: '#190508',
+    filmRail: '#1B070A',
+    sprocket: '#57282D',
+    photoTint: 'rgba(72, 16, 24, 0.24)',
+    glow: 'rgba(224, 152, 98, 0.2)',
+    curtainDark: '#26070C',
     useDuskSky: true,
   },
   {
-    id: 'noir',
-    name: '黑胶夜幕',
-    englishName: 'Obsidian Noir',
+    id: 'navy',
+    name: '午夜藏青',
+    englishName: 'Midnight Slate',
     isLight: false,
-    swatchPrimary: '#171519',
-    swatchAccent: '#D1BE9B',
-    bgTop: '#0D0C0E',
-    bgMid: '#18161B',
-    bgBottom: '#0A090B',
-    vignetteEdge: 'rgba(4, 3, 5, 0.62)',
-    ink: '#EDE8E0',
-    subInk: 'rgba(237, 232, 224, 0.76)',
-    muted: 'rgba(210, 202, 190, 0.52)',
-    accent: '#D1BE9B',
-    accentSoft: 'rgba(209, 190, 155, 0.1)',
-    border: 'rgba(209, 190, 155, 0.48)',
-    borderFine: 'rgba(209, 190, 155, 0.22)',
-    cardBg: 'rgba(9, 8, 11, 0.62)',
-    sealBg: '#252126',
-    sealInk: '#E3D3B5',
-    stampColor: '#D9C29C',
-    notchBg: '#060507',
-    filmRail: '#070608',
-    sprocket: '#2B282E',
-    glow: 'rgba(216, 194, 154, 0.11)',
-    curtainDark: '#0A090C',
-    curtainMid: '#1C1920',
+    swatchPrimary: '#22344F',
+    swatchAccent: '#DFC9A1',
+    bgTop: '#162235',
+    bgMid: '#243753',
+    bgBottom: '#111A29',
+    vignetteEdge: 'rgba(8, 13, 22, 0.46)',
+    ink: '#F3EFE7',
+    subInk: 'rgba(243, 239, 231, 0.84)',
+    muted: 'rgba(216, 214, 212, 0.62)',
+    accent: '#DFC9A1',
+    accentSoft: 'rgba(223, 201, 161, 0.14)',
+    border: 'rgba(223, 201, 161, 0.54)',
+    borderFine: 'rgba(223, 201, 161, 0.26)',
+    cardBg: 'rgba(13, 22, 36, 0.48)',
+    sealBg: '#2C4366',
+    sealInk: '#F2E0BD',
+    stampColor: '#E5CEA6',
+    notchBg: '#0D1420',
+    filmRail: '#0F1826',
+    sprocket: '#364E70',
+    photoTint: 'rgba(24, 42, 68, 0.3)',
+    glow: 'rgba(148, 178, 222, 0.16)',
+    curtainDark: '#101A2B',
     useDuskSky: false,
   },
   {
     id: 'umber',
     name: '沉木焦糖',
-    englishName: 'Smoked Umber',
+    englishName: 'Warm Chestnut',
     isLight: false,
-    swatchPrimary: '#2A1D16',
-    swatchAccent: '#CFA77A',
-    bgTop: '#160F0C',
-    bgMid: '#291C15',
-    bgBottom: '#100B08',
-    vignetteEdge: 'rgba(8, 5, 3, 0.58)',
-    ink: '#F0E6D7',
-    subInk: 'rgba(240, 230, 215, 0.78)',
-    muted: 'rgba(218, 198, 176, 0.54)',
-    accent: '#CFA77A',
-    accentSoft: 'rgba(207, 167, 122, 0.12)',
-    border: 'rgba(207, 167, 122, 0.52)',
-    borderFine: 'rgba(207, 167, 122, 0.24)',
-    cardBg: 'rgba(15, 10, 7, 0.54)',
-    sealBg: '#41281D',
-    sealInk: '#EAD0AE',
-    stampColor: '#DCB183',
-    notchBg: '#0A0605',
-    filmRail: '#0C0806',
-    sprocket: '#38271E',
-    glow: 'rgba(196, 144, 92, 0.15)',
-    curtainDark: '#170E0A',
-    curtainMid: '#312018',
+    swatchPrimary: '#543728',
+    swatchAccent: '#E4C192',
+    bgTop: '#362319',
+    bgMid: '#543728',
+    bgBottom: '#261811',
+    vignetteEdge: 'rgba(22, 13, 8, 0.44)',
+    ink: '#F7EFE2',
+    subInk: 'rgba(247, 239, 226, 0.84)',
+    muted: 'rgba(232, 214, 194, 0.62)',
+    accent: '#E4C192',
+    accentSoft: 'rgba(228, 193, 146, 0.14)',
+    border: 'rgba(228, 193, 146, 0.56)',
+    borderFine: 'rgba(228, 193, 146, 0.28)',
+    cardBg: 'rgba(32, 19, 13, 0.46)',
+    sealBg: '#69412E',
+    sealInk: '#F5DFBE',
+    stampColor: '#ECC898',
+    notchBg: '#1C110B',
+    filmRail: '#1E120C',
+    sprocket: '#5C3F30',
+    photoTint: 'rgba(68, 42, 28, 0.24)',
+    glow: 'rgba(230, 178, 118, 0.2)',
+    curtainDark: '#291810',
     useDuskSky: false,
   },
   {
@@ -162,29 +163,29 @@ export const TICKET_PALETTES: TicketPalette[] = [
     name: '雾霾绛梅',
     englishName: 'Dusk Plum',
     isLight: false,
-    swatchPrimary: '#291923',
-    swatchAccent: '#CCA49B',
-    bgTop: '#160E14',
-    bgMid: '#291A24',
-    bgBottom: '#100A0F',
-    vignetteEdge: 'rgba(8, 4, 7, 0.6)',
-    ink: '#EFE5E2',
-    subInk: 'rgba(239, 229, 226, 0.78)',
-    muted: 'rgba(214, 194, 190, 0.54)',
-    accent: '#CFA59C',
-    accentSoft: 'rgba(207, 165, 156, 0.12)',
-    border: 'rgba(207, 165, 156, 0.5)',
-    borderFine: 'rgba(207, 165, 156, 0.24)',
-    cardBg: 'rgba(14, 8, 13, 0.54)',
-    sealBg: '#442232',
-    sealInk: '#EBD0C9',
-    stampColor: '#D9AFA5',
-    notchBg: '#090508',
-    filmRail: '#0B070A',
-    sprocket: '#372330',
-    glow: 'rgba(188, 126, 126, 0.14)',
-    curtainDark: '#170C13',
-    curtainMid: '#301C28',
+    swatchPrimary: '#472C3E',
+    swatchAccent: '#E2BEB4',
+    bgTop: '#2E1C28',
+    bgMid: '#482D3F',
+    bgBottom: '#21141D',
+    vignetteEdge: 'rgba(18, 9, 15, 0.46)',
+    ink: '#F6ECE9',
+    subInk: 'rgba(246, 236, 233, 0.84)',
+    muted: 'rgba(228, 210, 206, 0.62)',
+    accent: '#E2BEB4',
+    accentSoft: 'rgba(226, 190, 180, 0.14)',
+    border: 'rgba(226, 190, 180, 0.54)',
+    borderFine: 'rgba(226, 190, 180, 0.26)',
+    cardBg: 'rgba(28, 16, 24, 0.46)',
+    sealBg: '#5D364F',
+    sealInk: '#F4DBD4',
+    stampColor: '#E9C5BC',
+    notchBg: '#180E15',
+    filmRail: '#1B1018',
+    sprocket: '#54374A',
+    photoTint: 'rgba(58, 32, 48, 0.28)',
+    glow: 'rgba(218, 160, 162, 0.18)',
+    curtainDark: '#24141F',
     useDuskSky: false,
   },
   {
@@ -193,28 +194,28 @@ export const TICKET_PALETTES: TicketPalette[] = [
     englishName: 'Aged Vellum',
     isLight: true,
     swatchPrimary: '#D8C9B0',
-    swatchAccent: '#5E1A20',
-    bgTop: '#DFD2BC',
-    bgMid: '#D4C3A8',
-    bgBottom: '#C7B496',
-    vignetteEdge: 'rgba(116, 90, 58, 0.34)',
-    ink: '#211613',
+    swatchAccent: '#631B22',
+    bgTop: '#E2D6C1',
+    bgMid: '#D6C6AC',
+    bgBottom: '#C9B799',
+    vignetteEdge: 'rgba(114, 88, 56, 0.34)',
+    ink: '#221613',
     subInk: '#4B352D',
     muted: '#6E5549',
-    accent: '#611920',
-    accentSoft: 'rgba(97, 25, 32, 0.08)',
-    border: 'rgba(97, 25, 32, 0.48)',
+    accent: '#631B22',
+    accentSoft: 'rgba(99, 27, 34, 0.08)',
+    border: 'rgba(99, 27, 34, 0.48)',
     borderFine: 'rgba(112, 84, 52, 0.36)',
-    cardBg: 'rgba(244, 236, 221, 0.42)',
-    sealBg: '#5D181E',
-    sealInk: '#EFE4D0',
+    cardBg: 'rgba(246, 238, 224, 0.44)',
+    sealBg: '#611920',
+    sealInk: '#F1E6D2',
     stampColor: '#6E1B22',
     notchBg: '#AE9B7E',
-    filmRail: '#231915',
+    filmRail: '#261B16',
     sprocket: '#D9C9B0',
-    glow: 'rgba(255, 248, 234, 0.42)',
+    photoTint: 'rgba(130, 98, 66, 0.18)',
+    glow: 'rgba(255, 248, 234, 0.44)',
     curtainDark: '#59171D',
-    curtainMid: '#78282E',
     useDuskSky: false,
   },
 ];
@@ -224,6 +225,22 @@ const F_ENGRAVED = '"Cinzel", "Cormorant Garamond", "Baskerville", "Georgia", se
 const F_EDITORIAL = '"Cormorant Garamond", "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif';
 const F_SONGTI = '"Songti SC", "STSong", "Noto Serif SC", "FangSong", "SimSun", serif';
 const F_KAITI = '"Kaiti SC", "STKaiti", "BiauKai", "KaiTi", "Songti SC", serif';
+
+/** Map each musical to its cohesive art-directed theatre stage photography (NOT clashing pop posters!) */
+export function getStageArtForProduction(production: MusicalProduction): string {
+  if (production.id === 'fengsheng' || production.id === 'die' || production.id === 'xianyiren' || production.id === 'taduici') {
+    return production.id === 'die' || production.id === 'taduici'
+      ? './media/acts/theatre-still.jpg'
+      : './media/acts/act2-oriental.jpg';
+  }
+  if (production.id === 'waiting-on-a-wish') {
+    return './media/acts/intermission-wish.jpg';
+  }
+  if (production.id === 'rouge-et-noir' || production.id === 'mozart-opera-rock' || production.id === 'man-of-la-mancha') {
+    return './media/acts/theatre-still.jpg';
+  }
+  return './media/acts/act1-overture.jpg';
+}
 
 let cachedDarkGrain: HTMLCanvasElement | null = null;
 let cachedVellumTexture: HTMLCanvasElement | null = null;
@@ -241,9 +258,9 @@ function getDarkVelvetGrain(): HTMLCanvasElement {
       seed = (seed * 1664525 + 1013904223) >>> 0;
       const v = (seed >>> 24) & 0xff;
       imgData.data[i] = v;
-      imgData.data[i + 1] = Math.max(0, v - 6);
-      imgData.data[i + 2] = Math.max(0, v - 12);
-      imgData.data[i + 3] = 15;
+      imgData.data[i + 1] = Math.max(0, v - 5);
+      imgData.data[i + 2] = Math.max(0, v - 10);
+      imgData.data[i + 3] = 14;
     }
     g.putImageData(imgData, 0, 0);
   }
@@ -251,7 +268,6 @@ function getDarkVelvetGrain(): HTMLCanvasElement {
   return c;
 }
 
-/** Rich procedural tea-stained cotton rag vellum texture with fibers & speckles */
 function getAgedVellumTexture(): HTMLCanvasElement {
   if (cachedVellumTexture) return cachedVellumTexture;
   const c = document.createElement('canvas');
@@ -264,15 +280,14 @@ function getAgedVellumTexture(): HTMLCanvasElement {
     for (let i = 0; i < imgData.data.length; i += 4) {
       seed = (seed * 1664525 + 1013904223) >>> 0;
       const v = (seed >>> 24) & 0xff;
-      imgData.data[i] = 135 + (v % 48);
-      imgData.data[i + 1] = 108 + (v % 40);
-      imgData.data[i + 2] = 74 + (v % 34);
-      imgData.data[i + 3] = 24;
+      imgData.data[i] = 138 + (v % 46);
+      imgData.data[i + 1] = 112 + (v % 38);
+      imgData.data[i + 2] = 78 + (v % 32);
+      imgData.data[i + 3] = 22;
     }
     g.putImageData(imgData, 0, 0);
 
-    // Delicate organic cotton rag fibers & foxing flecks
-    for (let i = 0; i < 65; i++) {
+    for (let i = 0; i < 60; i++) {
       seed = (seed * 1664525 + 1013904223) >>> 0;
       const x = (seed >>> 16) % 240;
       seed = (seed * 1664525 + 1013904223) >>> 0;
@@ -281,20 +296,19 @@ function getAgedVellumTexture(): HTMLCanvasElement {
       const ang = ((seed >>> 16) % 360) * (Math.PI / 180);
       const len = 5 + ((seed >>> 8) % 14);
       g.strokeStyle =
-        i % 3 === 0 ? 'rgba(92, 66, 38, 0.14)' : 'rgba(255, 249, 236, 0.22)';
+        i % 3 === 0 ? 'rgba(92, 66, 38, 0.13)' : 'rgba(255, 249, 236, 0.22)';
       g.lineWidth = 0.7;
       g.beginPath();
       g.moveTo(x, y);
       g.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
       g.stroke();
     }
-    // Subtle aged foxing dots
-    for (let i = 0; i < 22; i++) {
+    for (let i = 0; i < 20; i++) {
       seed = (seed * 1664525 + 1013904223) >>> 0;
       const x = (seed >>> 16) % 240;
       seed = (seed * 1664525 + 1013904223) >>> 0;
       const y = (seed >>> 16) % 240;
-      g.fillStyle = 'rgba(116, 82, 48, 0.14)';
+      g.fillStyle = 'rgba(116, 82, 48, 0.13)';
       g.beginPath();
       g.arc(x, y, 0.8 + (i % 2) * 0.7, 0, Math.PI * 2);
       g.fill();
@@ -302,6 +316,30 @@ function getAgedVellumTexture(): HTMLCanvasElement {
   }
   cachedVellumTexture = c;
   return c;
+}
+
+function drawCoverImage(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+) {
+  const ir = img.naturalWidth / img.naturalHeight;
+  const br = w / h;
+  let sx = 0;
+  let sy = 0;
+  let sw = img.naturalWidth;
+  let sh = img.naturalHeight;
+  if (ir > br) {
+    sw = img.naturalHeight * br;
+    sx = (img.naturalWidth - sw) / 2;
+  } else {
+    sh = img.naturalWidth / br;
+    sy = (img.naturalHeight - sh) / 2;
+  }
+  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
 }
 
 function drawTintedSprite(
@@ -425,341 +463,6 @@ function drawOrnamentalRule(
   ctx.restore();
 }
 
-/* =========================================================================
-   11 BESPOKE COPPERPLATE-ENGRAVED MUSICAL MOTIFS (100% palette-harmonized!)
-   ========================================================================= */
-function drawMusicalMotif(
-  ctx: CanvasRenderingContext2D,
-  productionId: string,
-  cx: number,
-  cy: number,
-  radius: number,
-  strokeColor: string,
-  alpha = 0.85,
-) {
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.globalAlpha = alpha;
-  ctx.strokeStyle = strokeColor;
-  ctx.fillStyle = strokeColor;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-
-  const r = radius;
-
-  // Delicate outer botanical/engraving halo
-  ctx.lineWidth = 1;
-  ctx.save();
-  ctx.globalAlpha = alpha * 0.35;
-  ctx.beginPath();
-  ctx.arc(0, 0, r * 0.98, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.setLineDash([2.5, 5]);
-  ctx.beginPath();
-  ctx.arc(0, 0, r * 0.88, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.restore();
-
-  ctx.lineWidth = 1.6;
-
-  switch (productionId) {
-    case 'sound-of-music': {
-      // Engraved Alpine Edelweiss (8 slender pointed petals + golden center cluster)
-      for (let i = 0; i < 8; i++) {
-        ctx.save();
-        ctx.rotate((i * Math.PI) / 4);
-        ctx.beginPath();
-        ctx.moveTo(0, -r * 0.16);
-        ctx.quadraticCurveTo(r * 0.16, -r * 0.45, 0, -r * 0.78);
-        ctx.quadraticCurveTo(-r * 0.16, -r * 0.45, 0, -r * 0.16);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(0, -r * 0.22);
-        ctx.lineTo(0, -r * 0.62);
-        ctx.stroke();
-        ctx.restore();
-      }
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 0.15, 0, Math.PI * 2);
-      ctx.stroke();
-      for (let i = 0; i < 6; i++) {
-        const a = (i * Math.PI) / 3;
-        ctx.beginPath();
-        ctx.arc(Math.cos(a) * r * 0.08, Math.sin(a) * r * 0.08, 1.8, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      break;
-    }
-
-    case 'stepmothers-tea-party': {
-      // Baroque Gothic Crown + Ornate Teacup Filigree
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.56, r * 0.16);
-      ctx.lineTo(-r * 0.64, -r * 0.3);
-      ctx.lineTo(-r * 0.28, -r * 0.02);
-      ctx.lineTo(0, -r * 0.56);
-      ctx.lineTo(r * 0.28, -r * 0.02);
-      ctx.lineTo(r * 0.64, -r * 0.3);
-      ctx.lineTo(r * 0.56, r * 0.16);
-      ctx.closePath();
-      ctx.stroke();
-      // Crown jewels & base band
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.56, r * 0.28);
-      ctx.lineTo(r * 0.56, r * 0.28);
-      ctx.stroke();
-      [
-        [0, -r * 0.62],
-        [-r * 0.64, -r * 0.36],
-        [r * 0.64, -r * 0.36],
-      ].forEach(([px, py]) => drawFourPointStar(ctx, px, py, 5, 1.8, strokeColor));
-      // Mirror/teacup curve below
-      ctx.beginPath();
-      ctx.arc(0, r * 0.32, r * 0.36, 0.15 * Math.PI, 0.85 * Math.PI);
-      ctx.stroke();
-      break;
-    }
-
-    case 'tangled': {
-      // Floating Sky Lantern with Radiant Sun Crest
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.32, -r * 0.54);
-      ctx.quadraticCurveTo(-r * 0.44, 0, -r * 0.24, r * 0.52);
-      ctx.lineTo(r * 0.24, r * 0.52);
-      ctx.quadraticCurveTo(r * 0.44, 0, r * 0.32, -r * 0.54);
-      ctx.closePath();
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.ellipse(0, -r * 0.54, r * 0.32, r * 0.09, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      // Radiant Corona Sun inside lantern
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 0.12, 0, Math.PI * 2);
-      ctx.stroke();
-      for (let i = 0; i < 8; i++) {
-        const a = (i * Math.PI) / 4;
-        ctx.beginPath();
-        ctx.moveTo(Math.cos(a) * r * 0.17, Math.sin(a) * r * 0.17);
-        ctx.lineTo(Math.cos(a) * r * 0.29, Math.sin(a) * r * 0.29);
-        ctx.stroke();
-      }
-      drawFourPointStar(ctx, -r * 0.58, -r * 0.24, 5, 1.6, strokeColor);
-      drawFourPointStar(ctx, r * 0.56, r * 0.22, 4.5, 1.5, strokeColor);
-      break;
-    }
-
-    case 'rouge-et-noir': {
-      // Gothic Bell-Clock Dial ("DingDong") + Crossed Rapier & Heart
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 0.64, 0, Math.PI * 2);
-      ctx.stroke();
-      for (let i = 0; i < 12; i++) {
-        const a = (i * Math.PI) / 6;
-        const inner = i % 3 === 0 ? r * 0.5 : r * 0.56;
-        ctx.beginPath();
-        ctx.moveTo(Math.cos(a) * inner, Math.sin(a) * inner);
-        ctx.lineTo(Math.cos(a) * r * 0.64, Math.sin(a) * r * 0.64);
-        ctx.stroke();
-      }
-      // Clock hands pointing to passion's hour
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(0, -r * 0.42);
-      ctx.moveTo(0, 0);
-      ctx.lineTo(r * 0.3, r * 0.18);
-      ctx.stroke();
-      // Delicate heart emblem at top crown
-      ctx.beginPath();
-      ctx.moveTo(0, -r * 0.64);
-      ctx.bezierCurveTo(-r * 0.16, -r * 0.84, -r * 0.26, -r * 0.62, 0, -r * 0.48);
-      ctx.bezierCurveTo(r * 0.26, -r * 0.62, r * 0.16, -r * 0.84, 0, -r * 0.64);
-      ctx.stroke();
-      break;
-    }
-
-    case 'mozart-opera-rock': {
-      // Crescent Moon ("Dors mon ange") + Baroque Feather Quill + Musical Note
-      ctx.beginPath();
-      ctx.arc(-r * 0.08, 0, r * 0.56, 0.32 * Math.PI, 1.68 * Math.PI);
-      ctx.arc(r * 0.14, 0, r * 0.44, 1.58 * Math.PI, 0.42 * Math.PI, true);
-      ctx.closePath();
-      ctx.stroke();
-      // Sweeping feather quill diagonal
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.46, r * 0.56);
-      ctx.quadraticCurveTo(r * 0.08, 0, r * 0.58, -r * 0.54);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(r * 0.58, -r * 0.54);
-      ctx.quadraticCurveTo(r * 0.48, -r * 0.12, r * 0.04, r * 0.18);
-      ctx.quadraticCurveTo(r * 0.12, -r * 0.26, r * 0.58, -r * 0.54);
-      ctx.stroke();
-      drawFourPointStar(ctx, r * 0.26, r * 0.36, 5.5, 1.8, strokeColor);
-      break;
-    }
-
-    case 'man-of-la-mancha': {
-      // Iconic La Mancha Windmill Sails + Knight's Tilted Lance
-      // Tower silhouette
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.22, r * 0.66);
-      ctx.lineTo(-r * 0.14, -r * 0.1);
-      ctx.quadraticCurveTo(0, -r * 0.26, r * 0.14, -r * 0.1);
-      ctx.lineTo(r * 0.22, r * 0.66);
-      ctx.closePath();
-      ctx.stroke();
-      // 4 lattice windmill blades
-      for (let i = 0; i < 4; i++) {
-        ctx.save();
-        ctx.translate(0, -r * 0.12);
-        ctx.rotate((i * Math.PI) / 2 + Math.PI / 4);
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(0, -r * 0.68);
-        ctx.strokeRect(0, -r * 0.64, r * 0.15, r * 0.46);
-        for (let k = 1; k <= 3; k++) {
-          const ly = -r * 0.18 - k * r * 0.115;
-          ctx.beginPath();
-          ctx.moveTo(0, ly);
-          ctx.lineTo(r * 0.15, ly);
-          ctx.stroke();
-        }
-        ctx.restore();
-      }
-      break;
-    }
-
-    case 'waiting-on-a-wish': {
-      // Wishing Star Constellation over Stone Well Arch
-      ctx.beginPath();
-      ctx.arc(0, r * 0.12, r * 0.52, Math.PI, 0);
-      ctx.moveTo(-r * 0.58, r * 0.12);
-      ctx.lineTo(r * 0.58, r * 0.12);
-      ctx.moveTo(-r * 0.44, r * 0.12);
-      ctx.lineTo(-r * 0.44, r * 0.58);
-      ctx.lineTo(r * 0.44, r * 0.58);
-      ctx.lineTo(r * 0.44, r * 0.12);
-      ctx.stroke();
-      drawFourPointStar(ctx, 0, -r * 0.34, r * 0.24, r * 0.06, strokeColor);
-      drawFourPointStar(ctx, -r * 0.36, -r * 0.48, 5, 1.6, strokeColor);
-      drawFourPointStar(ctx, r * 0.4, -r * 0.44, 4.5, 1.5, strokeColor);
-      break;
-    }
-
-    case 'fengsheng': {
-      // Geometric Origami Peace Dove + Telegraph Signal Arcs
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.64, -r * 0.16);
-      ctx.lineTo(r * 0.04, -r * 0.56);
-      ctx.lineTo(r * 0.24, -r * 0.04);
-      ctx.lineTo(r * 0.68, -r * 0.24);
-      ctx.lineTo(r * 0.34, r * 0.26);
-      ctx.lineTo(-r * 0.16, r * 0.44);
-      ctx.closePath();
-      ctx.stroke();
-      // Origami crease lines
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.64, -r * 0.16);
-      ctx.lineTo(r * 0.24, -r * 0.04);
-      ctx.lineTo(-r * 0.16, r * 0.44);
-      ctx.moveTo(r * 0.04, -r * 0.56);
-      ctx.lineTo(-r * 0.16, r * 0.44);
-      ctx.stroke();
-      // Subtle Morse code dots & dashes below
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.46, r * 0.64);
-      ctx.lineTo(-r * 0.26, r * 0.64);
-      ctx.moveTo(-r * 0.12, r * 0.64);
-      ctx.lineTo(-r * 0.08, r * 0.64);
-      ctx.moveTo(r * 0.06, r * 0.64);
-      ctx.lineTo(r * 0.34, r * 0.64);
-      ctx.stroke();
-      break;
-    }
-
-    case 'die': {
-      // Ornate Symmetrical Swallowtail Butterfly Wings in Copperplate Linework
-      for (const dir of [-1, 1]) {
-        ctx.save();
-        ctx.scale(dir, 1);
-        // Upper wing
-        ctx.beginPath();
-        ctx.moveTo(0, -r * 0.1);
-        ctx.bezierCurveTo(r * 0.24, -r * 0.68, r * 0.84, -r * 0.54, r * 0.66, -r * 0.04);
-        ctx.bezierCurveTo(r * 0.56, r * 0.14, r * 0.22, r * 0.12, 0, r * 0.06);
-        ctx.stroke();
-        // Lower swallowtail wing
-        ctx.beginPath();
-        ctx.moveTo(0, r * 0.06);
-        ctx.bezierCurveTo(r * 0.46, r * 0.12, r * 0.6, r * 0.54, r * 0.26, r * 0.66);
-        ctx.bezierCurveTo(r * 0.12, r * 0.52, r * 0.06, r * 0.32, 0, r * 0.22);
-        ctx.stroke();
-        // Wing filigree vein
-        ctx.beginPath();
-        ctx.ellipse(r * 0.36, -r * 0.18, r * 0.14, r * 0.07, -0.35, 0, Math.PI * 2);
-        ctx.stroke();
-        // Antenna
-        ctx.beginPath();
-        ctx.moveTo(0, -r * 0.24);
-        ctx.quadraticCurveTo(r * 0.12, -r * 0.54, r * 0.24, -r * 0.58);
-        ctx.stroke();
-        ctx.restore();
-      }
-      ctx.beginPath();
-      ctx.moveTo(0, -r * 0.28);
-      ctx.lineTo(0, r * 0.34);
-      ctx.stroke();
-      break;
-    }
-
-    case 'xianyiren': {
-      // Interlocking Geometric X & Mathematical Compass / Hourglass
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.46, -r * 0.56);
-      ctx.lineTo(r * 0.46, -r * 0.56);
-      ctx.lineTo(-r * 0.46, r * 0.56);
-      ctx.lineTo(r * 0.46, r * 0.56);
-      ctx.closePath();
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 0.36, 0, Math.PI * 2);
-      ctx.stroke();
-      drawFourPointStar(ctx, 0, 0, r * 0.14, r * 0.04, strokeColor);
-      break;
-    }
-
-    default: {
-      // 《她对此感到厌烦》: Broken Gilded Cage Arch + Soaring Awakening Wings
-      // Open broken arch
-      ctx.beginPath();
-      ctx.arc(0, r * 0.06, r * 0.56, 0.8 * Math.PI, 1.42 * Math.PI);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(0, r * 0.06, r * 0.56, 1.58 * Math.PI, 2.2 * Math.PI);
-      ctx.stroke();
-      // Rising twin wings bursting upward
-      for (const dir of [-1, 1]) {
-        ctx.save();
-        ctx.scale(dir, 1);
-        ctx.beginPath();
-        ctx.moveTo(r * 0.04, r * 0.22);
-        ctx.quadraticCurveTo(r * 0.48, -r * 0.04, r * 0.68, -r * 0.46);
-        ctx.quadraticCurveTo(r * 0.32, -r * 0.36, r * 0.06, -r * 0.04);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(r * 0.14, r * 0.32);
-        ctx.quadraticCurveTo(r * 0.44, r * 0.2, r * 0.54, -r * 0.12);
-        ctx.stroke();
-        ctx.restore();
-      }
-      drawFourPointStar(ctx, 0, -r * 0.54, r * 0.16, r * 0.05, strokeColor);
-      break;
-    }
-  }
-
-  ctx.restore();
-}
-
 /** Embossed circular troupe wax/foil seal */
 function drawTroupeSeal(
   ctx: CanvasRenderingContext2D,
@@ -807,7 +510,7 @@ function drawTroupeSeal(
   ctx.restore();
 }
 
-/** Optional vintage box-office rubber/foil stamp — drawn ONLY when audience fills seatInput! */
+/** Optional vintage box-office stamp — drawn ONLY when audience enters seatText */
 function drawOptionalSeatStamp(
   ctx: CanvasRenderingContext2D,
   cx: number,
@@ -831,10 +534,9 @@ function drawOptionalSeatStamp(
   const w = Math.min(228, Math.max(186, Math.max(headerW, seatW) + 36));
   const h = 76;
 
-  // Subtle translucent ink stamp wash
   ctx.fillStyle = palette.isLight
     ? 'rgba(110, 27, 34, 0.07)'
-    : 'rgba(214, 168, 124, 0.08)';
+    : 'rgba(232, 204, 156, 0.09)';
   ctx.fillRect(-w / 2, -h / 2, w, h);
 
   ctx.strokeStyle = palette.stampColor;
@@ -889,64 +591,51 @@ function drawBasePaper(
 ) {
   const grad = ctx.createLinearGradient(0, 0, width * 0.35, height);
   grad.addColorStop(0, palette.bgTop);
-  grad.addColorStop(0.5, palette.bgMid);
+  grad.addColorStop(0.48, palette.bgMid);
   grad.addColorStop(1, palette.bgBottom);
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, width, height);
 
   if (palette.useDuskSky && duskSky && duskSky.complete && duskSky.naturalWidth > 0) {
     ctx.save();
-    ctx.globalAlpha = 0.28;
-    const ir = duskSky.naturalWidth / duskSky.naturalHeight;
-    const br = width / height;
-    let sx = 0;
-    let sy = 0;
-    let sw = duskSky.naturalWidth;
-    let sh = duskSky.naturalHeight;
-    if (ir > br) {
-      sw = duskSky.naturalHeight * br;
-      sx = (duskSky.naturalWidth - sw) / 2;
-    } else {
-      sh = duskSky.naturalWidth / br;
-      sy = (duskSky.naturalHeight - sh) / 2;
-    }
-    ctx.drawImage(duskSky, sx, sy, sw, sh, 0, 0, width, height);
+    ctx.globalAlpha = 0.24;
+    drawCoverImage(ctx, duskSky, 0, 0, width, height);
     ctx.restore();
   }
 
-  // Soft stage glow in center
+  // Luminous soft stage spotlight in upper-center
   const glow = ctx.createRadialGradient(
     width * 0.5,
     height * 0.3,
-    20,
+    24,
     width * 0.5,
     height * 0.3,
-    540,
+    560,
   );
   glow.addColorStop(0, palette.glow);
   glow.addColorStop(1, 'transparent');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, width, height);
 
-  // Tactile cotton rag vellum fibers or dark velvet micro-grain
+  // Tactile paper fibers or dark velvet micro-grain
   const tex = palette.isLight ? getAgedVellumTexture() : getDarkVelvetGrain();
   const pattern = ctx.createPattern(tex, 'repeat');
   if (pattern) {
     ctx.save();
-    ctx.globalAlpha = palette.isLight ? 0.92 : 0.42;
+    ctx.globalAlpha = palette.isLight ? 0.92 : 0.38;
     ctx.fillStyle = pattern;
     ctx.fillRect(0, 0, width, height);
     ctx.restore();
   }
 
-  // Subtle aged vignette around outer border for dimensional paper depth
+  // Subtle edge vignette for dimensional depth
   const vig = ctx.createRadialGradient(
     width * 0.5,
     height * 0.5,
-    width * 0.25,
+    width * 0.28,
     width * 0.5,
     height * 0.5,
-    height * 0.72,
+    height * 0.74,
   );
   vig.addColorStop(0, 'transparent');
   vig.addColorStop(1, palette.vignetteEdge);
@@ -964,7 +653,7 @@ function formatQuote(message: string, production: MusicalProduction): string {
 }
 
 /* =========================================================================
-   LAYOUT 1 · 歌剧大幕 (Proscenium Arch + Engraved Musical Medallion + Optional Seat Stamp)
+   LAYOUT 1 · 歌剧大幕 (Pure Architectural Typography + Proscenium Arch + Wax Seal)
    ========================================================================= */
 function renderProsceniumLayout(
   ctx: CanvasRenderingContext2D,
@@ -978,20 +667,20 @@ function renderProsceniumLayout(
 
   drawBasePaper(ctx, width, height, palette, assets.duskSky);
 
-  // Subtle draped theatre curtain folds at top corners
+  // Subtle draped velvet curtain folds at top corners
   ctx.save();
   ctx.fillStyle = palette.curtainDark;
-  ctx.globalAlpha = palette.isLight ? 0.11 : 0.55;
+  ctx.globalAlpha = palette.isLight ? 0.1 : 0.48;
   ctx.beginPath();
   ctx.moveTo(0, 0);
-  ctx.lineTo(320, 0);
-  ctx.quadraticCurveTo(175, 125, 0, 275);
+  ctx.lineTo(310, 0);
+  ctx.quadraticCurveTo(170, 120, 0, 265);
   ctx.closePath();
   ctx.fill();
   ctx.beginPath();
   ctx.moveTo(width, 0);
-  ctx.lineTo(width - 320, 0);
-  ctx.quadraticCurveTo(width - 175, 125, width, 275);
+  ctx.lineTo(width - 310, 0);
+  ctx.quadraticCurveTo(width - 170, 120, width, 265);
   ctx.closePath();
   ctx.fill();
   ctx.restore();
@@ -1041,7 +730,7 @@ function renderProsceniumLayout(
       78,
       fsW,
       fsH,
-      0.9,
+      0.92,
     );
   }
 
@@ -1058,7 +747,7 @@ function renderProsceniumLayout(
       146,
       tW,
       tH,
-      0.9,
+      0.92,
     );
   }
 
@@ -1067,7 +756,7 @@ function renderProsceniumLayout(
   ctx.save();
   ctx.textAlign = 'center';
   if (!palette.isLight) {
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.36)';
     ctx.shadowBlur = 14;
     ctx.shadowOffsetY = 4;
   }
@@ -1113,7 +802,7 @@ function renderProsceniumLayout(
   ctx.font = `500 19px ${F_SONGTI}`;
   ctx.fillText('临港校区 · 学术楼117', width / 2 + 124, dateY + 20);
 
-  // Musical Spotlight Card with Subtle Engraved Motif Watermark
+  // Pure Editorial Musical Spotlight Card (with refined ghosted italic numeral)
   const cardX = 92;
   const cardY = 504;
   const cardW = width - 184;
@@ -1125,16 +814,18 @@ function renderProsceniumLayout(
   ctx.lineWidth = 1.1;
   ctx.strokeRect(cardX, cardY, cardW, cardH);
 
-  // Bespoke copperplate-engraved musical motif subtly watermarked on right side of card
-  drawMusicalMotif(
-    ctx,
-    production.id,
-    cardX + cardW - 112,
-    cardY + 132,
-    88,
-    palette.accent,
-    palette.isLight ? 0.24 : 0.22,
+  // Subtle museum-grade italic serif numeral watermark
+  ctx.save();
+  ctx.textAlign = 'right';
+  ctx.fillStyle = palette.accent;
+  ctx.globalAlpha = palette.isLight ? 0.1 : 0.11;
+  ctx.font = `italic 500 196px ${F_EDITORIAL}`;
+  ctx.fillText(
+    String(production.order).padStart(2, '0'),
+    cardX + cardW - 26,
+    cardY + 180,
   );
+  ctx.restore();
 
   // Delicate brass corner brackets
   ctx.strokeStyle = palette.accent;
@@ -1168,7 +859,7 @@ function renderProsceniumLayout(
 
   ctx.fillStyle = palette.subInk;
   ctx.font = `italic 500 25px ${F_EDITORIAL}`;
-  const trackLines = wrapText(ctx, production.tracksHeadline, cardW - 180, 2);
+  const trackLines = wrapText(ctx, production.tracksHeadline, cardW - 150, 2);
   trackLines.forEach((line, i) => {
     ctx.fillText(line, cardX + 34, cardY + 144 + i * 33);
   });
@@ -1239,10 +930,9 @@ function renderProsceniumLayout(
     : `italic 500 22px ${F_EDITORIAL}`;
   const sigText =
     signature.trim() || 'Live Another Life Tonight · 校四季音乐剧团';
-  const sigMaxW = seatText.trim() ? stubW - 230 : stubW - 140;
+  const sigMaxW = seatText.trim() ? stubW - 236 : stubW - 140;
   ctx.fillText(wrapText(ctx, sigText, sigMaxW, 1)[0] ?? '', stubX, tearY + 144);
 
-  // If user filled seat, stamp an authentic vintage Seat Stamp; otherwise display troupe wax seal cleanly!
   if (seatText.trim()) {
     drawOptionalSeatStamp(
       ctx,
@@ -1290,7 +980,7 @@ function renderProsceniumLayout(
 }
 
 /* =========================================================================
-   LAYOUT 2 · 35mm 胶片放映 (Copperplate Engraved Film Frame + Vertical PSD Calligraphy)
+   LAYOUT 2 · 35mm 胶片放映 (Fine-Art Theatre Stage Photography + Vertical PSD Calligraphy)
    ========================================================================= */
 function renderCinemaLayout(
   ctx: CanvasRenderingContext2D,
@@ -1304,7 +994,6 @@ function renderCinemaLayout(
 
   drawBasePaper(ctx, width, height, palette, assets.duskSky);
 
-  // Dual 35mm cinema film rails
   const railW = 62;
   ctx.fillStyle = palette.filmRail;
   ctx.fillRect(0, 0, railW, height);
@@ -1329,10 +1018,9 @@ function renderCinemaLayout(
     ctx.fill();
   }
 
-  // Vertical 35mm edge codes
   ctx.save();
   ctx.fillStyle = palette.accent;
-  ctx.globalAlpha = 0.6;
+  ctx.globalAlpha = 0.65;
   ctx.font = `600 12px ${F_ENGRAVED}`;
   ctx.textAlign = 'center';
   const marks = [
@@ -1363,51 +1051,60 @@ function renderCinemaLayout(
   ctx.font = `600 15px ${F_ENGRAVED}`;
   ctx.fillText(`REEL ${String(production.order).padStart(2, '0')} / 11`, innerX + innerW, 66);
 
-  // Top Widescreen Engraved Motif Film Frame (replaces clashing cover photo!)
+  // Top Widescreen Fine-Art Theatre Photography Frame (cohesive darkroom art-directed stage photos, NOT loud pop posters!)
   const frameX = innerX;
   const frameY = 86;
   const frameW = innerW;
   const frameH = 336;
 
-  ctx.fillStyle = palette.cardBg;
+  ctx.fillStyle = '#0D0608';
   ctx.fillRect(frameX, frameY, frameW, frameH);
+
+  if (
+    assets.stageArtImg &&
+    assets.stageArtImg.complete &&
+    assets.stageArtImg.naturalWidth > 0
+  ) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(frameX + 6, frameY + 6, frameW - 12, frameH - 12);
+    ctx.clip();
+    drawCoverImage(
+      ctx,
+      assets.stageArtImg,
+      frameX + 6,
+      frameY + 6,
+      frameW - 12,
+      frameH - 12,
+    );
+    // Palette-harmonizing soft color glaze so the theatre photography blends seamlessly with every finish!
+    ctx.fillStyle = palette.photoTint;
+    ctx.fillRect(frameX + 6, frameY + 6, frameW - 12, frameH - 12);
+
+    const scrim = ctx.createLinearGradient(0, frameY + frameH - 120, 0, frameY + frameH);
+    scrim.addColorStop(0, 'transparent');
+    scrim.addColorStop(1, 'rgba(10, 5, 6, 0.84)');
+    ctx.fillStyle = scrim;
+    ctx.fillRect(frameX + 6, frameY + frameH - 120, frameW - 12, 114);
+    ctx.restore();
+  }
+
   ctx.strokeStyle = palette.border;
   ctx.lineWidth = 1.4;
   ctx.strokeRect(frameX, frameY, frameW, frameH);
-  ctx.strokeStyle = palette.borderFine;
-  ctx.lineWidth = 0.9;
-  ctx.strokeRect(frameX + 10, frameY + 10, frameW - 20, frameH - 20);
 
-  // Subtle architectural viewfinder crosshairs inside film frame
-  const fcx = frameX + frameW / 2;
-  const fcy = frameY + frameH / 2 - 12;
-  ctx.save();
-  ctx.strokeStyle = palette.borderFine;
-  ctx.lineWidth = 0.8;
-  ctx.beginPath();
-  ctx.moveTo(frameX + 26, fcy);
-  ctx.lineTo(fcx - 120, fcy);
-  ctx.moveTo(fcx + 120, fcy);
-  ctx.lineTo(frameX + frameW - 26, fcy);
-  ctx.stroke();
-  ctx.restore();
-
-  // Centered bespoke copperplate engraving for this specific musical!
-  drawMusicalMotif(ctx, production.id, fcx, fcy, 108, palette.accent, 0.92);
-
-  // Bottom cinema frame caption inside engraved plate
   ctx.textAlign = 'left';
-  ctx.fillStyle = palette.ink;
-  ctx.font = `600 23px ${F_SONGTI}`;
-  ctx.fillText(`《${production.musicalTitle}》`, frameX + 22, frameY + frameH - 24);
+  ctx.fillStyle = '#FAF2E6';
+  ctx.font = `600 24px ${F_SONGTI}`;
+  ctx.fillText(`《${production.musicalTitle}》`, frameX + 20, frameY + frameH - 22);
 
   ctx.textAlign = 'right';
-  ctx.fillStyle = palette.accent;
+  ctx.fillStyle = '#E5C68E';
   ctx.font = `italic 500 20px ${F_EDITORIAL}`;
   ctx.fillText(
     `${playbill.dateYear}.${playbill.dateDay} · ${playbill.timeText}`,
-    frameX + frameW - 26,
-    frameY + frameH - 26,
+    frameX + frameW - 24,
+    frameY + frameH - 24,
   );
 
   // Middle Asymmetric Stage: Left = Genuine PSD Vertical Calligraphy + Right = Editorial Copy
@@ -1437,7 +1134,7 @@ function renderCinemaLayout(
       midY + (midH - dh) / 2,
       dw,
       dh,
-      0.95,
+      0.96,
     );
   }
 
@@ -1540,7 +1237,7 @@ function renderCinemaLayout(
   ctx.font = signature.trim()
     ? `500 20px ${F_SONGTI}`
     : `italic 500 21px ${F_EDITORIAL}`;
-  const sigMaxW = seatText.trim() ? innerW - 224 : innerW - 130;
+  const sigMaxW = seatText.trim() ? innerW - 232 : innerW - 130;
   ctx.fillText(
     wrapText(
       ctx,
@@ -1552,7 +1249,6 @@ function renderCinemaLayout(
     tearY + 136,
   );
 
-  // Stamp ONLY if user entered seat; otherwise subtle troupe seal
   if (seatText.trim()) {
     drawOptionalSeatStamp(
       ctx,
@@ -1587,7 +1283,7 @@ function renderCinemaLayout(
 }
 
 /* =========================================================================
-   LAYOUT 3 · 活版藏书票 (Art Deco Notched Corners + Engraved Musical Emblem + Optional Seat Stamp)
+   LAYOUT 3 · 活版藏书票 (Pure 1920s Art Deco Letterpress + Ghost Italic Numeral + Optional Seat Stamp)
    ========================================================================= */
 function renderBookplateLayout(
   ctx: CanvasRenderingContext2D,
@@ -1663,7 +1359,7 @@ function renderBookplateLayout(
       122,
       tW,
       tH,
-      0.88,
+      0.9,
     );
   }
 
@@ -1706,7 +1402,7 @@ function renderBookplateLayout(
       splitY + (splitH - dh) / 2,
       dw,
       dh,
-      0.95,
+      0.96,
     );
   }
 
@@ -1743,7 +1439,7 @@ function renderBookplateLayout(
   ctx.font = `500 20px ${F_SONGTI}`;
   ctx.fillText('上海电力大学临港校区 · 学术楼 117', mastX, splitY + 274);
 
-  // Center Collector Spotlight with Bespoke Musical Copperplate Engraving
+  // Center Collector Spotlight — pure typographic luxury with giant ghosted italic numeral
   const spotY = splitY + splitH + 28;
   const spotH = 386;
 
@@ -1753,16 +1449,17 @@ function renderBookplateLayout(
   ctx.lineWidth = 1.2;
   ctx.strokeRect(innerX, spotY, innerW, spotH);
 
-  // Engraved musical motif cleanly nestled on right side of bookplate panel
-  drawMusicalMotif(
-    ctx,
-    production.id,
-    innerX + innerW - 102,
-    spotY + 114,
-    80,
-    palette.accent,
-    palette.isLight ? 0.34 : 0.32,
+  ctx.save();
+  ctx.textAlign = 'right';
+  ctx.fillStyle = palette.accent;
+  ctx.globalAlpha = palette.isLight ? 0.11 : 0.13;
+  ctx.font = `italic 500 210px ${F_EDITORIAL}`;
+  ctx.fillText(
+    String(production.order).padStart(2, '0'),
+    innerX + innerW - 24,
+    spotY + 186,
   );
+  ctx.restore();
 
   ctx.textAlign = 'left';
   ctx.fillStyle = palette.accent;
@@ -1779,7 +1476,7 @@ function renderBookplateLayout(
 
   ctx.fillStyle = palette.subInk;
   ctx.font = `italic 500 26px ${F_EDITORIAL}`;
-  const trLines = wrapText(ctx, production.tracksHeadline, innerW - 210, 2);
+  const trLines = wrapText(ctx, production.tracksHeadline, innerW - 140, 2);
   trLines.forEach((line, i) => {
     ctx.fillText(line, innerX + 32, spotY + 144 + i * 34);
   });
@@ -1827,7 +1524,7 @@ function renderBookplateLayout(
   ctx.restore();
 
   // Split Two-Column Archival Stub
-  const leftStubW = Math.round(innerW * 0.58);
+  const leftStubW = Math.round(innerW * 0.56);
   const splitColX = innerX + leftStubW + 18;
 
   ctx.save();
