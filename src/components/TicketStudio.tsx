@@ -70,9 +70,18 @@ function renderTheatreTicket(params: {
   message: string;
   finish: TicketFinish;
   seat: { row: string; seat: string; serial: string };
+  duskSkyImg: HTMLImageElement | null;
 }): string {
-  const { playbill, production, audienceId, signature, message, finish, seat } =
-    params;
+  const {
+    playbill,
+    production,
+    audienceId,
+    signature,
+    message,
+    finish,
+    seat,
+    duskSkyImg,
+  } = params;
 
   const width = 840;
   const height = 1380;
@@ -138,6 +147,14 @@ function renderTheatreTicket(params: {
   grad.addColorStop(1, palette.bgBottom);
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, width, height);
+
+  // Blend authentic PSD dusk sky texture softly onto velvet finish
+  if (finish === 'velvet' && duskSkyImg && duskSkyImg.complete && duskSkyImg.naturalWidth > 0) {
+    ctx.save();
+    ctx.globalAlpha = 0.42;
+    ctx.drawImage(duskSkyImg, 0, 0, width, height);
+    ctx.restore();
+  }
 
   // Subtle dusk spotlight glow
   const glow = ctx.createRadialGradient(
@@ -432,6 +449,13 @@ export function TicketStudio({
   const [finish, setFinish] = useState<TicketFinish>('velvet');
   const [seat, setSeat] = useState(() => generateSeatCode());
   const [previewUrl, setPreviewUrl] = useState('');
+  const [duskSkyImg, setDuskSkyImg] = useState<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    const img = new Image();
+    img.onload = () => setDuskSkyImg(img);
+    img.src = './media/cover/cover-dusk-sky.jpg';
+  }, []);
 
   const selectedProduction = useMemo(
     () =>
@@ -450,6 +474,7 @@ export function TicketStudio({
       message: customMessage,
       finish,
       seat,
+      duskSkyImg,
     });
     setPreviewUrl(dataUrl);
   }, [
@@ -460,6 +485,7 @@ export function TicketStudio({
     customMessage,
     finish,
     seat,
+    duskSkyImg,
   ]);
 
   const handleDownload = () => {

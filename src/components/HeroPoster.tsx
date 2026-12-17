@@ -19,54 +19,33 @@ export function HeroPoster({
   return (
     <section id="top" className="hero">
       <div className="container">
-        {/* Live-rendered homage to 《第二人生剧场》 cover poster: vertical calligraphy + 35mm film reel */}
-        <div className="cinema-poster" aria-label={`《${playbill.title}》展演主视觉海报`}>
+        <h1 className="sr-only">
+          《{playbill.title}》— {playbill.university} · {playbill.troupeName}{' '}
+          {playbill.subtitle}
+        </h1>
+
+        {/* Authentic 3-layer PSD cover poster + interactive 35mm cinema film reel */}
+        <div
+          className="cinema-poster"
+          aria-label={`《${playbill.title}》官方展演封面海报`}
+        >
           <div className="cinema-poster__left">
-            <div className="cinema-poster__horizon-band" aria-hidden="true" />
-
-            <div className="cinema-poster__vertical-stage">
-              <div className="poster-v-sub">{playbill.subtitle}</div>
-
-              <div className="poster-v-main-wrap">
-                <svg
-                  className="poster-v-starline"
-                  viewBox="0 0 180 420"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  {/* Hand-drawn delicate star & vertical guideline from official cover poster */}
-                  <path
-                    d="M24 22 L30 16 L36 22 L28 28 Z M30 28 L30 142"
-                    stroke="rgba(248, 241, 232, 0.72)"
-                    strokeWidth="1.2"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M126 392 L152 392 L158 378 L164 396 L154 404 L148 396"
-                    stroke="rgba(230, 197, 144, 0.78)"
-                    strokeWidth="1.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-
-                <h1 className="poster-v-title">{playbill.verticalTitle}</h1>
-              </div>
-
-              <div className="poster-v-mark">{playbill.troupeEnglish}</div>
-            </div>
-
-            <div className="cinema-poster__meta">
-              <p className="cinema-poster__troupe">
-                {playbill.university} · {playbill.troupeName}
-              </p>
-              <p className="cinema-poster__details">
-                地点：{playbill.venue}
-                <br />
-                时间：{playbill.dateYear}.{playbill.dateDay}（{playbill.weekday}）晚{' '}
-                {playbill.timeText}
-              </p>
-            </div>
+            <img
+              src="./media/cover/cover-bg.jpg"
+              alt=""
+              aria-hidden="true"
+              className="poster-layer poster-layer--bg"
+            />
+            <img
+              src="./media/cover/cover-meta-calligraphy.png"
+              alt="音乐剧专场展演 · 上海电力大学校四季音乐剧团 · 2026.12.24 晚 18:15 学术楼117"
+              className="poster-layer poster-layer--meta"
+            />
+            <img
+              src="./media/cover/cover-title-calligraphy.png"
+              alt="第二人生剧场"
+              className="poster-layer poster-layer--title"
+            />
           </div>
 
           <aside className="film-reel" aria-label="展演经典剧目胶片预览">
@@ -83,7 +62,7 @@ export function HeroPoster({
                   <img src={frame.src} alt={`${frame.title}剧目胶片剧照`} />
                   <span className="film-frame-btn__label">
                     <span>{frame.title}</span>
-                    <span>赏析 ›</span>
+                    <span className="film-frame-btn__hint">赏析 ›</span>
                   </span>
                 </button>
               ))}
