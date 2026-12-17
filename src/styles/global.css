@@ -188,16 +188,23 @@ button {
 }
 
 .brand-seal {
-  width: 28px;
-  height: 28px;
-  background: linear-gradient(135deg, #8e1720, #4a0a0f);
-  border: 1px solid rgba(230, 197, 144, 0.55);
-  color: #f7efe6;
+  width: 34px;
+  height: 34px;
   display: grid;
   place-items: center;
-  font-family: var(--font-calligraphy);
-  font-size: 15px;
   flex-shrink: 0;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.35));
+  transition: transform 0.25s var(--ease-out-expo);
+}
+
+.top-bar__brand:hover .brand-seal {
+  transform: scale(1.06);
+}
+
+.brand-seal__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .brand-meta {
