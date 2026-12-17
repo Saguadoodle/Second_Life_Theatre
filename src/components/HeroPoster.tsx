@@ -9,6 +9,26 @@ interface HeroPosterProps {
   onSelectProductionById: (productionId: string) => void;
 }
 
+const SPROCKET_COUNT = 20;
+const SPROCKET_YS = Array.from({ length: SPROCKET_COUNT }, (_, idx) =>
+  Math.round(50 + idx * 97.8)
+);
+
+// Single evenodd path punches 20 true alpha-transparent sprocket cutouts across all WebKit/Blink engines
+const FILM_SPROCKET_EVENODD_PATH = [
+  'M0 0 H647 V2000 H0 Z',
+  ...SPROCKET_YS.map(
+    (y) =>
+      `M29 ${y} h39 a3 3 0 0 1 3 3 v36 a3 3 0 0 1 -3 3 h-39 a3 3 0 0 1 -3 -3 v-36 a3 3 0 0 1 3 -3 Z`
+  ),
+].join(' ');
+
+const FILM_SPROCKET_MASK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 647 2000" preserveAspectRatio="none"><path fill="white" fill-rule="evenodd" d="${FILM_SPROCKET_EVENODD_PATH}"/></svg>`;
+
+const FILM_SPROCKET_MASK_URI = `url("data:image/svg+xml,${encodeURIComponent(
+  FILM_SPROCKET_MASK_SVG
+)}")`;
+
 export function HeroPoster({
   playbill,
   totalProductions,
@@ -24,18 +44,20 @@ export function HeroPoster({
           {playbill.subtitle}
         </h1>
 
-        {/* Authentic 3-layer PSD cover poster + interactive 35mm cinema film reel */}
+        {/* Authentic 3-layer PSD cover poster + frosted shimmer 35mm cinema film reel */}
         <div
           className="cinema-poster"
           aria-label={`《${playbill.title}》官方展演封面海报`}
         >
+          {/* Unified full-bleed crimson sunset backdrop flowing continuously beneath both calligraphy and frosted film strip */}
+          <img
+            src="./media/cover/cover-dusk-sky.jpg"
+            alt=""
+            aria-hidden="true"
+            className="poster-layer poster-layer--bg"
+          />
+
           <div className="cinema-poster__left">
-            <img
-              src="./media/cover/cover-bg.jpg"
-              alt=""
-              aria-hidden="true"
-              className="poster-layer poster-layer--bg"
-            />
             <img
               src="./media/cover/cover-meta-calligraphy.png"
               alt="音乐剧专场展演 · 上海电力大学校四季音乐剧团 · 2026.12.24 晚 18:15 学术楼117"
@@ -49,7 +71,55 @@ export function HeroPoster({
           </div>
 
           <aside className="film-reel" aria-label="展演经典剧目胶片预览">
-            <div className="film-reel__sprockets" aria-hidden="true" />
+            {/* Frosted-blur obsidian shimmer veil with 20 punched-out sprocket cutouts */}
+            <div
+              className="film-reel__veil"
+              aria-hidden="true"
+              style={{
+                maskImage: FILM_SPROCKET_MASK_URI,
+                WebkitMaskImage: FILM_SPROCKET_MASK_URI,
+              }}
+            >
+              <div
+                className="film-reel__glitter"
+                style={{
+                  backgroundImage:
+                    "url('./media/cover/film-glitter-grain.png')",
+                }}
+              />
+              <div className="film-reel__sheen" />
+            </div>
+
+            {/* Frosted bevel rims aligned pixel-for-pixel to the 20 punched-out sprocket cutouts */}
+            <svg
+              className="film-reel__sprockets-svg"
+              viewBox="0 0 647 2000"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="sprocketBacklight" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="rgba(116, 46, 34, 0.34)" />
+                  <stop offset="68%" stopColor="rgba(124, 48, 34, 0.38)" />
+                  <stop offset="84%" stopColor="rgba(72, 48, 32, 0.28)" />
+                  <stop offset="100%" stopColor="rgba(54, 48, 32, 0.24)" />
+                </linearGradient>
+              </defs>
+              {SPROCKET_YS.map((y) => (
+                <rect
+                  key={y}
+                  x="26"
+                  y={y}
+                  width="45"
+                  height="42"
+                  rx="3"
+                  fill="url(#sprocketBacklight)"
+                  stroke="rgba(255, 232, 214, 0.22)"
+                  strokeWidth="2.2"
+                />
+              ))}
+            </svg>
+
             <div className="film-reel__track">
               {playbill.filmFrames.map((frame) => (
                 <button
