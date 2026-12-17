@@ -351,16 +351,31 @@ function drawTintedSprite(
   dw: number,
   dh: number,
   alpha = 1,
+  directWhite = false,
 ) {
   if (!img || !img.complete || img.naturalWidth === 0) return;
+  if (directWhite) {
+    // Original calligraphy sprites are pure white RGBA; drawing directly skips offscreen
+    // compositing entirely for 100% reliability on iOS Safari / WeChat WebView.
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(img, dx, dy, dw, dh);
+    ctx.restore();
+    return;
+  }
   const off = document.createElement('canvas');
   off.width = Math.max(1, Math.round(dw));
   off.height = Math.max(1, Math.round(dh));
   const octx = off.getContext('2d');
-  if (!octx) return;
+  if (!octx) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(img, dx, dy, dw, dh);
+    ctx.restore();
+    return;
+  }
   octx.clearRect(0, 0, off.width, off.height);
   octx.drawImage(img, 0, 0, off.width, off.height);
-  // Use source-atop (100% reliable on iOS Safari / WeChat WebView GPU canvases)
   octx.globalCompositeOperation = 'source-atop';
   octx.fillStyle = color;
   octx.fillRect(0, 0, off.width, off.height);
@@ -750,6 +765,7 @@ function renderProsceniumLayout(
       tW,
       tH,
       0.92,
+      !palette.isLight,
     );
   }
 
@@ -1109,99 +1125,132 @@ function renderCinemaLayout(
     frameY + frameH - 24,
   );
 
-  // Middle Full-Width Cinema Editorial Stage (clean, spacious, zero redundant side box)
+  // Middle Asymmetric Stage: Left = Official PSD Vertical Calligraphy Scroll + Right = Editorial Copy
   const midY = frameY + frameH + 34;
   const midH = 524;
+  const calligColW = 192;
 
-  // Row 1: Full-width Show Title (left) + Classic Editorial Date Marquee (right)
+  ctx.fillStyle = palette.cardBg;
+  ctx.fillRect(innerX, midY, calligColW, midH);
+  ctx.strokeStyle = palette.border;
+  ctx.lineWidth = 1.2;
+  ctx.strokeRect(innerX, midY, calligColW, midH);
+  ctx.strokeStyle = palette.borderFine;
+  ctx.lineWidth = 0.8;
+  ctx.strokeRect(innerX + 6, midY + 6, calligColW - 12, midH - 12);
+
+  if (assets.titleV && assets.titleV.complete && assets.titleV.naturalWidth > 0) {
+    const padV = 18;
+    const scale = Math.min(
+      (calligColW - 22) / assets.titleV.naturalWidth,
+      (midH - padV * 2) / assets.titleV.naturalHeight,
+    );
+    const dw = assets.titleV.naturalWidth * scale;
+    const dh = assets.titleV.naturalHeight * scale;
+    ctx.save();
+    if (!palette.isLight) {
+      ctx.shadowColor = palette.glow;
+      ctx.shadowBlur = 12;
+    }
+    drawTintedSprite(
+      ctx,
+      assets.titleV,
+      palette.ink,
+      innerX + (calligColW - dw) / 2,
+      midY + (midH - dh) / 2,
+      dw,
+      dh,
+      0.96,
+      !palette.isLight,
+    );
+    ctx.restore();
+  } else {
+    // Immediate vertical Kaiti fallback so the calligraphy scroll is never empty even while loading
+    ctx.save();
+    ctx.fillStyle = palette.ink;
+    ctx.textAlign = 'center';
+    ctx.font = `400 54px ${F_KAITI}`;
+    const chars = ['第', '二', '人', '生', '剧', '场'];
+    chars.forEach((ch, idx) => {
+      ctx.fillText(ch, innerX + calligColW / 2, midY + 86 + idx * 76);
+    });
+    ctx.restore();
+  }
+
+  const rightX = innerX + calligColW + 26;
+  const rightW = innerW - calligColW - 26;
+
   ctx.textAlign = 'left';
   ctx.fillStyle = palette.accent;
-  ctx.font = `600 14.5px ${F_ENGRAVED}`;
-  ctx.fillText('SECOND LIFE THEATRE  ·  校四季音乐剧团', innerX, midY + 24);
+  ctx.font = `600 15px ${F_ENGRAVED}`;
+  ctx.fillText('SECOND LIFE THEATRE', rightX, midY + 22);
 
   ctx.fillStyle = palette.ink;
-  ctx.font = `400 50px ${F_KAITI}`;
-  ctx.fillText('第二人生剧场', innerX, midY + 86);
+  ctx.font = `600 58px ${F_EDITORIAL}`;
+  ctx.fillText(playbill.dateDay, rightX, midY + 86);
 
-  ctx.fillStyle = palette.muted;
-  ctx.font = `500 17.5px ${F_SONGTI}`;
-  ctx.fillText('上海电力大学临港校区 · 学术楼 117', innerX, midY + 124);
-
-  ctx.textAlign = 'right';
-  ctx.fillStyle = palette.ink;
-  ctx.font = `600 68px ${F_EDITORIAL}`;
-  ctx.fillText(playbill.dateDay, innerX + innerW, midY + 82);
-
-  ctx.fillStyle = palette.accent;
-  ctx.font = `600 17.5px ${F_SONGTI}`;
+  ctx.fillStyle = palette.subInk;
+  ctx.font = `600 18px ${F_SONGTI}`;
   ctx.fillText(
     `${playbill.dateYear} · ${playbill.weekday} 晚 ${playbill.timeText}`,
-    innerX + innerW,
-    midY + 124,
+    rightX + 148,
+    midY + 62,
   );
+  ctx.fillStyle = palette.muted;
+  ctx.font = `500 17px ${F_SONGTI}`;
+  ctx.fillText('上海电力大学临港校区 学术楼117', rightX, midY + 120);
 
   drawOrnamentalRule(
     ctx,
-    innerX,
-    innerX + innerW,
-    midY + 156,
+    rightX,
+    rightX + rightW,
+    midY + 146,
     palette.borderFine,
     palette.accent,
   );
 
-  // Row 2: Featured Musical Track & Cast (with subtle ghosted reel number on far right)
-  ctx.save();
-  ctx.textAlign = 'right';
-  ctx.fillStyle = palette.accent;
-  ctx.globalAlpha = palette.isLight ? 0.1 : 0.085;
-  ctx.font = `italic 600 124px ${F_EDITORIAL}`;
-  ctx.fillText(String(production.order).padStart(2, '0'), innerX + innerW + 2, midY + 292);
-  ctx.restore();
-
-  ctx.textAlign = 'left';
   ctx.fillStyle = palette.accent;
   ctx.font = `600 14px ${F_ENGRAVED}`;
-  ctx.fillText('SELECTED NUMBER', innerX, midY + 196);
+  ctx.fillText('SELECTED NUMBER', rightX, midY + 182);
 
   ctx.fillStyle = palette.ink;
-  ctx.font = `italic 500 34px ${F_EDITORIAL}`;
-  const tLines = wrapText(ctx, production.tracksHeadline, innerW - 90, 2);
+  ctx.font = `italic 500 28px ${F_EDITORIAL}`;
+  const tLines = wrapText(ctx, production.tracksHeadline, rightW, 2);
   tLines.forEach((line, i) => {
-    ctx.fillText(line, innerX, midY + 240 + i * 42);
+    ctx.fillText(line, rightX, midY + 220 + i * 35);
   });
 
-  const castTop = midY + 250 + tLines.length * 42;
+  const castTop = midY + 232 + tLines.length * 35;
   ctx.fillStyle = palette.subInk;
-  ctx.font = `500 19px ${F_SONGTI}`;
+  ctx.font = `500 18px ${F_SONGTI}`;
   const cLines = wrapText(
     ctx,
     `参演：${production.performers.join('、')}`,
-    innerW - 24,
+    rightW,
     2,
   );
   cLines.forEach((line, i) => {
-    ctx.fillText(line, innerX, castTop + i * 30);
+    ctx.fillText(line, rightX, castTop + i * 28);
   });
 
-  // Row 3: Full-width Editorial Quote Strip
-  const qBoxY = Math.max(castTop + cLines.length * 30 + 22, midY + 362);
+  const qBoxY = castTop + cLines.length * 28 + 20;
   const qBoxH = midY + midH - qBoxY;
   ctx.fillStyle = palette.cardBg;
-  ctx.fillRect(innerX, qBoxY, innerW, qBoxH);
+  ctx.fillRect(rightX, qBoxY, rightW, qBoxH);
   ctx.strokeStyle = palette.borderFine;
   ctx.lineWidth = 1;
-  ctx.strokeRect(innerX, qBoxY, innerW, qBoxH);
+  ctx.strokeRect(rightX, qBoxY, rightW, qBoxH);
   ctx.fillStyle = palette.accent;
-  ctx.fillRect(innerX, qBoxY, 4.5, qBoxH);
+  ctx.fillRect(rightX, qBoxY, 4, qBoxH);
 
   ctx.fillStyle = palette.ink;
-  ctx.font = `400 26px ${F_KAITI}`;
-  const qLines = wrapText(ctx, formatQuote(message, production), innerW - 56, 3);
-  const lineH = 38;
+  ctx.font = `400 23px ${F_KAITI}`;
+  const qLines = wrapText(ctx, formatQuote(message, production), rightW - 34, 4);
+  const lineH = 33;
   const totalTextH = qLines.length * lineH;
-  const textStartY = qBoxY + (qBoxH - totalTextH) / 2 + 27;
+  const textStartY = qBoxY + Math.max(36, (qBoxH - totalTextH) / 2 + 24);
   qLines.forEach((line, i) => {
-    ctx.fillText(line, innerX + 28, textStartY + i * lineH);
+    ctx.fillText(line, rightX + 18, textStartY + i * lineH);
   });
 
   // Perforated Cinema Tear Line
@@ -1353,6 +1402,7 @@ function renderBookplateLayout(
       tW,
       tH,
       0.9,
+      !palette.isLight,
     );
   }
 
